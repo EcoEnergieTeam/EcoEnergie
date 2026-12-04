@@ -144,6 +144,12 @@ header::after {
 <h2 data-t="devices"></h2>
 <label for="country" data-t="country"></label>
 <select id="country"></select>
+ <div class="field">
+  <label for="language">Langue de l'application</label>
+  <select id="language">
+    <option value="fr">Français</option>
+  </select>
+</div>
 <label for="rate" data-t="rate"></label>
 <input id="rate" type="number" min="0" step="any">
 <label for="limit" data-t="limit"></label>
@@ -245,14 +251,73 @@ steps:[
 "Open Monitoring to identify which devices to reduce.",
 "Open History to review saved analyses.",
 "Use the LCD from Home."
-]
+] 
+ 
+const countries = {
+  "Afrique du Sud": ["ZAR", 0, "🇿🇦"],
+  "Algérie": ["DZD", 0, "🇩🇿"],
+  "Angola": ["AOA", 0, "🇦🇴"],
+  "Bénin": ["XOF", 125, "🇧🇯"],
+  "Botswana": ["BWP", 0, "🇧🇼"],
+  "Burkina Faso": ["XOF", 125, "🇧🇫"],
+  "Burundi": ["BIF", 0, "🇧🇮"],
+  "Cabo Verde": ["CVE", 0, "🇨🇻"],
+  "Cameroun": ["XAF", 80, "🇨🇲"],
+  "Comores": ["KMF", 0, "🇰🇲"],
+  "Congo": ["XAF", 80, "🇨🇬"],
+  "Côte d’Ivoire": ["XOF", 125, "🇨🇮"],
+  "Djibouti": ["DJF", 0, "🇩🇯"],
+  "Égypte": ["EGP", 0, "🇪🇬"],
+  "Érythrée": ["ERN", 0, "🇪🇷"],
+  "Eswatini": ["SZL", 0, "🇸🇿"],
+  "Éthiopie": ["ETB", 0, "🇪🇹"],
+  "Gabon": ["XAF", 80, "🇬🇦"],
+  "Gambie": ["GMD", 0, "🇬🇲"],
+  "Ghana": ["GHS", 0, "🇬🇭"],
+  "Guinée": ["GNF", 0, "🇬🇳"],
+  "Guinée-Bissau": ["XOF", 125, "🇬🇼"],
+  "Guinée équatoriale": ["XAF", 80, "🇬🇶"],
+  "Kenya": ["KES", 0, "🇰🇪"],
+  "Lesotho": ["LSL", 0, "🇱🇸"],
+  "Liberia": ["LRD", 0, "🇱🇷"],
+  "Libye": ["LYD", 0, "🇱🇾"],
+  "Madagascar": ["MGA", 0, "🇲🇬"],
+  "Malawi": ["MWK", 0, "🇲🇼"],
+  "Mali": ["XOF", 125, "🇲🇱"],
+  "Maroc": ["MAD", 0, "🇲🇦"],
+  "Maurice": ["MUR", 0, "🇲🇺"],
+  "Mauritanie": ["MRU", 0, "🇲🇷"],
+  "Mozambique": ["MZN", 0, "🇲🇿"],
+  "Namibie": ["NAD", 0, "🇳🇦"],
+  "Niger": ["XOF", 125, "🇳🇪"],
+  "Nigeria": ["NGN", 0, "🇳🇬"],
+  "Ouganda": ["UGX", 0, "🇺🇬"],
+  "République centrafricaine": ["XAF", 80, "🇨🇫"],
+  "République démocratique du Congo": ["CDF", 0, "🇨🇩"],
+  "Rwanda": ["RWF", 0, "🇷🇼"],
+  "São Tomé-et-Príncipe": ["STN", 0, "🇸🇹"],
+  "Sénégal": ["XOF", 125, "🇸🇳"],
+  "Seychelles": ["SCR", 0, "🇸🇨"],
+  "Sierra Leone": ["SLE", 0, "🇸🇱"],
+  "Somalie": ["SOS", 0, "🇸🇴"],
+  "Soudan": ["SDG", 0, "🇸🇩"],
+  "Soudan du Sud": ["SSP", 0, "🇸🇸"],
+  "Tanzanie": ["TZS", 0, "🇹🇿"],
+  "Tchad": ["XAF", 80, "🇹🇩"],
+  "Togo": ["XOF", 125, "🇹🇬"],
+  "Tunisie": ["TND", 0, "🇹🇳"],
+  "Zambie": ["ZMW", 0, "🇿🇲"],
+  "Zimbabwe": ["ZWG", 0, "🇿🇼"]
 };
-const countries={
-"Togo":["XOF",125],"Bénin":["XOF",125],"Sénégal":["XOF",125],
-"Mali":["XOF",125],"Burkina Faso":["XOF",125],"Côte d’Ivoire":["XOF",125],
-"Cameroun":["XAF",80],"France":["EUR",0.25],"Ghana":["GHS",0],
-"Nigeria":["NGN",0],"Maroc":["MAD",0],"Algérie":["DZD",0],
-"Kenya":["KES",0],"Afrique du Sud":["ZAR",0]
+ const countryLanguages = {
+  "Togo": ["Français"],
+  "Rwanda": ["Kinyarwanda", "English", "Français", "Kiswahili"],
+  "Afrique du Sud": [
+    "Afrikaans", "English", "isiNdebele", "isiXhosa",
+    "isiZulu", "Sepedi", "Sesotho", "Setswana",
+    "siSwati", "Tshivenda", "itsonga",
+    "South African Sign Language"
+  ]
 };
 const $=id=>document.getElementById(id);
 const t=k=>(lang==="fr"?fr:en)[k]||k;
@@ -439,8 +504,8 @@ function settings(){
  state.rates[state.country]=r;state.limit=l;save();return true;
 }
 Object.keys(countries).forEach(c=>{
- const o=el("option",c+" ("+countries[c][0]+")",$("country"));o.value=c;
-});
+const o=el("option",countries[c][2]+" "+c+" ("+countries[c][0]+")",$("country"));
+o.value=c;
 const presets=[
  ["Télévision","Television"],["Ventilateur","Fan"],
  ["Réfrigérateur","Refrigerator"],["Climatiseur","Air conditioner"],
@@ -465,7 +530,20 @@ $("lang").onclick=()=>{
 $("goDevices").onclick=()=>go("devices");
 $("country").onchange=()=>{
  state.country=$("country").value;
- $("rate").value=rate();save();
+ $("rate").value=rate();
+
+ const languages=countryLanguages[state.country] || ["Français"];
+
+ $("language").innerHTML="";
+
+ languages.forEach(language=>{
+   const option=document.createElement("option");
+   option.value=language;
+   option.textContent=language;
+   $("language").appendChild(option);
+ });
+
+ save();
 };
 $("save").onclick=()=>{
  if(settings()){$("msg").textContent=t("saved");render()}
