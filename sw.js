@@ -1,12 +1,16 @@
-const CACHE = "ecoenergie-v2";
+
+const CACHE = "ecoenergie-v3";
+
+const FILES = [
+  "./",
+  "./index.html",
+  "./manifest.json"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll([
-        "./index.html",
-        "./manifest.json"
-      ]))
+      .then(cache => cache.addAll(FILES))
       .then(() => self.skipWaiting())
   );
 });
@@ -15,7 +19,8 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE)
+        keys
+          .filter(key => key.startsWith("ecoenergie-") && key !== CACHE)
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -23,10 +28,45 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method === "GET") {
+  const request = event.request;
+
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+
+  // Ne pas intercepter les ressources d'autres sites
+  if (url.origin !== self.location.origin) return;
+
+  // Permet d'ouvrir l'application hors connexion
+  if (request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request)
-        .catch(() => caches.match(event.request))
+      fetch(request)
+        .then(response => {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => {
+            cache.put("./index.html", copy);
+          });
+          return response;
+        })
+        .catch(() => caches.match("./index.html"))
     );
+    return;
   }
+
+  // Utiliser d'abord les fichiers enregistrés
+  event.respondWith(
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+
+      return fetch(request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => {
+            cache.put(request, copy);
+          });
+        }
+        return response;
+      });
+    })
+  );
 });
