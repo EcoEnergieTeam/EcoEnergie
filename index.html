@@ -314,58 +314,58 @@ const countries = {
   "Zimbabwe": ["ZWG", 0, "🇿🇼"]
 };
 const countryLanguages = {
-  "Afrique du Sud": ["English", "Afrikaans"],
-  "Algérie": ["Français", "English"],
-  "Angola": ["Português", "English"],
-  "Bénin": ["Français", "English"],
+  "Afrique du Sud": ["Afrikaans", "English", "isiNdebele", "isiXhosa", "isiZulu", "Sepedi", "Sesotho", "Setswana", "siSwati", "Tshivenda", "Xitsonga", "South African Sign Language"],
+  "Algérie": ["Arabe", "Tamazight"],
+  "Angola": ["Português"],
+  "Bénin": ["Français"],
   "Botswana": ["English"],
-  "Burkina Faso": ["Français", "English"],
-  "Burundi": ["Français", "English", "Kirundi"],
-  "Cabo Verde": ["Português", "English"],
+  "Burkina Faso": ["Français"],
+  "Burundi": ["Kirundi", "Français", "English"],
+  "Cabo Verde": ["Português"],
   "Cameroun": ["Français", "English"],
-  "Comores": ["Français", "English", "Comorien"],
-  "Congo": ["Français", "English"],
-  "Côte d’Ivoire": ["Français", "English"],
-  "Djibouti": ["Français", "English", "Arabe"],
-  "Égypte": ["Arabe", "English"],
-  "Érythrée": ["English", "Tigrinya"],
-  "Eswatini": ["English", "siSwati"],
-  "Éthiopie": ["Amharique", "English"],
-  "Gabon": ["Français", "English"],
+  "Comores": ["Arabe", "Comorien", "Français"],
+  "Congo": ["Français"],
+  "Côte d’Ivoire": ["Français"],
+  "Djibouti": ["Arabe", "Français"],
+  "Égypte": ["Arabe"],
+  "Érythrée": ["Tigrinya", "Arabe", "English"],
+  "Eswatini": ["siSwati", "English"],
+  "Éthiopie": ["Amharique"],
+  "Gabon": ["Français"],
   "Gambie": ["English"],
   "Ghana": ["English"],
-  "Guinée": ["Français", "English"],
-  "Guinée-Bissau": ["Português", "Français"],
-  "Guinée équatoriale": ["Español", "Français"],
-  "Kenya": ["English", "Kiswahili"],
-  "Lesotho": ["English", "Sesotho"],
+  "Guinée": ["Français"],
+  "Guinée-Bissau": ["Português"],
+  "Guinée équatoriale": ["Español", "Français", "Português"],
+  "Kenya": ["Kiswahili", "English"],
+  "Lesotho": ["Sesotho", "English"],
   "Liberia": ["English"],
-  "Libye": ["Arabe", "English"],
-  "Madagascar": ["Malagasy", "Français", "English"],
+  "Libye": ["Arabe"],
+  "Madagascar": ["Malagasy", "Français"],
   "Malawi": ["English", "Chichewa"],
-  "Mali": ["Français", "English"],
-  "Maroc": ["Arabe", "Français", "English"],
-  "Maurice": ["English", "Français"],
-  "Mauritanie": ["Arabe", "Français"],
-  "Mozambique": ["Português", "English"],
-  "Namibie": ["English", "Afrikaans"],
-  "Niger": ["Français", "English"],
+  "Mali": ["Bamanankan", "Bomu", "Bozo", "Dogon", "Fulfulde", "Hassaniya", "Khassonké", "Maninkakan", "Soninké", "Songhay", "Syénara", "Tamasheq"],
+  "Maroc": ["Arabe", "Amazighe"],
+  "Maurice": ["English"],
+  "Mauritanie": ["Arabe"],
+  "Mozambique": ["Português"],
+  "Namibie": ["English"],
+  "Niger": ["Français"],
   "Nigeria": ["English"],
   "Ouganda": ["English", "Kiswahili"],
-  "République centrafricaine": ["Français", "Sango"],
-  "République démocratique du Congo": ["Français", "English"],
+  "République centrafricaine": ["Sango", "Français"],
+  "République démocratique du Congo": ["Français"],
   "Rwanda": ["Kinyarwanda", "English", "Français", "Kiswahili"],
   "São Tomé-et-Príncipe": ["Português"],
-  "Sénégal": ["Français", "English"],
-  "Seychelles": ["English", "Français", "Seychellois"],
+  "Sénégal": ["Français"],
+  "Seychelles": ["Kreol Seselwa", "English", "Français"],
   "Sierra Leone": ["English"],
-  "Somalie": ["Somali", "Arabe", "English"],
+  "Somalie": ["Somali", "Arabe"],
   "Soudan": ["Arabe", "English"],
   "Soudan du Sud": ["English"],
   "Tanzanie": ["Kiswahili", "English"],
-  "Tchad": ["Français", "Arabe"],
-  "Togo": ["Français", "English"],
-  "Tunisie": ["Arabe", "Français", "English"],
+  "Tchad": ["Arabe", "Français"],
+  "Togo": ["Français"],
+  "Tunisie": ["Arabe"],
   "Zambie": ["English"],
   "Zimbabwe": ["English", "Shona", "Ndebele"]
 };
@@ -578,45 +578,57 @@ $("preset").onchange=()=>{
 $("goDevices").onclick=()=>go("devices");
 
 function updateLanguages(changeDefault = false) {
-  const available = countryLanguages[state.country] || ["Français", "English"];
-
-  const languages = available.filter(
-    language => language === "Français" || language === "English"
-  );
-
-  const choices = languages.length ? languages : ["English"];
+  const available = countryLanguages[state.country] || ["Français"];
+  const previous = $("language").value;
 
   $("language").replaceChildren();
 
-  choices.forEach(language => {
+  available.forEach(language => {
     const option = document.createElement("option");
     option.value = language;
     option.textContent = language;
     $("language").appendChild(option);
   });
 
-  if (changeDefault) {
-    lang = choices.includes("Français") ? "fr" : "en";
-  }
+  const selected = changeDefault
+    ? available[0]
+    : available.includes(previous)
+      ? previous
+      : available[0];
 
-  if (!choices.includes(lang === "fr" ? "Français" : "English")) {
-    lang = choices[0] === "Français" ? "fr" : "en";
-  }
+  $("language").value = selected;
 
-  $("language").value = lang === "fr" ? "Français" : "English";
+  if (selected === "Français") {
+    lang = "fr";
+  } else if (selected === "English") {
+    lang = "en";
+  }
 }
-
 $("country").onchange=()=>{
   state.country=$("country").value;
+
   $("rate").value=rate();
+
   updateLanguages(true);
+
+  state.language=$("language").value;
+
   save();
   fillPresets();
   render();
 };
 
 $("language").onchange=()=>{
-  lang=$("language").value==="Français"?"fr":"en";
+  const selected = $("language").value;
+
+  state.language = selected;
+
+  if (selected === "Français") {
+    lang = "fr";
+  } else if (selected === "English") {
+    lang = "en";
+  }
+
   save();
   fillPresets();
   render();
