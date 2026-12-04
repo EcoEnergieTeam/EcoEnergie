@@ -595,6 +595,9 @@ $("send").onclick=async()=>{
  finally{if(writer)writer.releaseLock()}
  render();
 };
+$("country").value=state.country;
+$("country").dispatchEvent(new Event("change"));
+ 
 fillPresets();
 $("preset").value="0";
 $("preset").dispatchEvent(new Event("change"));
