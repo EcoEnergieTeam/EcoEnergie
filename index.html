@@ -506,6 +506,7 @@ function settings(){
 Object.keys(countries).forEach(c=>{
 const o=el("option",countries[c][2]+" "+c+" ("+countries[c][0]+")",$("country"));
 o.value=c;
+}); 
 const presets=[
  ["Télévision","Television"],["Ventilateur","Fan"],
  ["Réfrigérateur","Refrigerator"],["Climatiseur","Air conditioner"],
