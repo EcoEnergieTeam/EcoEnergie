@@ -117,7 +117,6 @@ header::after {
 <body>
 <header>
 <div><h1>ÉcoÉnergie</h1><small data-t="team"></small></div>
-<button id="lang">English</button>
 </header>
 <nav id="nav"></nav>
 <main>
@@ -125,6 +124,17 @@ header::after {
 <div class="panel botanical">
 <div class="plants">🌿 🪴 🌱</div>
 <h2 data-t="home"></h2>
+
+<div class="field">
+  <label for="country" data-t="country">Choisir mon pays</label>
+  <select id="country"></select>
+</div>
+
+<div class="field">
+  <label for="language">Langue de l'application</label>
+  <select id="language"></select>
+</div>
+
 <div id="stats" class="cards"></div>
 <button class="full" id="goDevices" data-t="add"></button>
 <button class="guide" id="guide" hidden data-t="guide"></button>
@@ -142,14 +152,7 @@ header::after {
 <section id="devices">
 <div class="panel">
 <h2 data-t="devices"></h2>
-<label for="country" data-t="country"></label>
-<select id="country"></select>
- <div class="field">
-  <label for="language">Langue de l'application</label>
-  <select id="language">
-    <option value="fr">Français</option>
-  </select>
-</div>
+
 <label for="rate" data-t="rate"></label>
 <input id="rate" type="number" min="0" step="any">
 <label for="limit" data-t="limit"></label>
@@ -310,15 +313,61 @@ const countries = {
   "Zambie": ["ZMW", 0, "🇿🇲"],
   "Zimbabwe": ["ZWG", 0, "🇿🇼"]
 };
- const countryLanguages = {
-  "Togo": ["Français"],
+const countryLanguages = {
+  "Afrique du Sud": ["English", "Afrikaans"],
+  "Algérie": ["Français", "English"],
+  "Angola": ["Português", "English"],
+  "Bénin": ["Français", "English"],
+  "Botswana": ["English"],
+  "Burkina Faso": ["Français", "English"],
+  "Burundi": ["Français", "English", "Kirundi"],
+  "Cabo Verde": ["Português", "English"],
+  "Cameroun": ["Français", "English"],
+  "Comores": ["Français", "English", "Comorien"],
+  "Congo": ["Français", "English"],
+  "Côte d’Ivoire": ["Français", "English"],
+  "Djibouti": ["Français", "English", "Arabe"],
+  "Égypte": ["Arabe", "English"],
+  "Érythrée": ["English", "Tigrinya"],
+  "Eswatini": ["English", "siSwati"],
+  "Éthiopie": ["Amharique", "English"],
+  "Gabon": ["Français", "English"],
+  "Gambie": ["English"],
+  "Ghana": ["English"],
+  "Guinée": ["Français", "English"],
+  "Guinée-Bissau": ["Português", "Français"],
+  "Guinée équatoriale": ["Español", "Français"],
+  "Kenya": ["English", "Kiswahili"],
+  "Lesotho": ["English", "Sesotho"],
+  "Liberia": ["English"],
+  "Libye": ["Arabe", "English"],
+  "Madagascar": ["Malagasy", "Français", "English"],
+  "Malawi": ["English", "Chichewa"],
+  "Mali": ["Français", "English"],
+  "Maroc": ["Arabe", "Français", "English"],
+  "Maurice": ["English", "Français"],
+  "Mauritanie": ["Arabe", "Français"],
+  "Mozambique": ["Português", "English"],
+  "Namibie": ["English", "Afrikaans"],
+  "Niger": ["Français", "English"],
+  "Nigeria": ["English"],
+  "Ouganda": ["English", "Kiswahili"],
+  "République centrafricaine": ["Français", "Sango"],
+  "République démocratique du Congo": ["Français", "English"],
   "Rwanda": ["Kinyarwanda", "English", "Français", "Kiswahili"],
-  "Afrique du Sud": [
-    "Afrikaans", "English", "isiNdebele", "isiXhosa",
-    "isiZulu", "Sepedi", "Sesotho", "Setswana",
-    "siSwati", "Tshivenda", "itsonga",
-    "South African Sign Language"
-  ]
+  "São Tomé-et-Príncipe": ["Português"],
+  "Sénégal": ["Français", "English"],
+  "Seychelles": ["English", "Français", "Seychellois"],
+  "Sierra Leone": ["English"],
+  "Somalie": ["Somali", "Arabe", "English"],
+  "Soudan": ["Arabe", "English"],
+  "Soudan du Sud": ["English"],
+  "Tanzanie": ["Kiswahili", "English"],
+  "Tchad": ["Français", "Arabe"],
+  "Togo": ["Français", "English"],
+  "Tunisie": ["Arabe", "Français", "English"],
+  "Zambie": ["English"],
+  "Zimbabwe": ["English", "Shona", "Ndebele"]
 };
 const $=id=>document.getElementById(id);
 const t=k=>(lang==="fr"?fr:en)[k]||k;
@@ -392,7 +441,6 @@ function deviceLine(d,parent){
 function render(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-t]").forEach(x=>x.textContent=t(x.dataset.t));
- $("lang").textContent=lang==="fr"?"English":"Français";
  $("nav").replaceChildren();
  ["home","devices","monitor","history","guide"].forEach(id=>{
  const b=button(t(id),()=>{
@@ -416,6 +464,7 @@ function render(){
  $("lcdScreen").textContent=t("monthCost")+"\n"+money(z.c,30);
  $("lcdStatus").textContent=status?t(status):"";
  $("country").value=state.country;
+ $("language").value = lang === "fr" ? "Français" : "English";
  $("rate").value=rate();
  $("limit").value=state.limit;
  $("homeList").replaceChildren();
@@ -526,26 +575,52 @@ $("preset").onchange=()=>{
  const v=$("preset").value;
  $("name").value=v==="other"?"":presets[Number(v)][lang==="fr"?0:1];
 };
-$("lang").onclick=()=>{
- lang=lang==="fr"?"en":"fr";save();fillPresets();render();
-};
 $("goDevices").onclick=()=>go("devices");
+
+function updateLanguages(changeDefault = false) {
+  const available = countryLanguages[state.country] || ["Français", "English"];
+
+  const languages = available.filter(
+    language => language === "Français" || language === "English"
+  );
+
+  const choices = languages.length ? languages : ["English"];
+
+  $("language").replaceChildren();
+
+  choices.forEach(language => {
+    const option = document.createElement("option");
+    option.value = language;
+    option.textContent = language;
+    $("language").appendChild(option);
+  });
+
+  if (changeDefault) {
+    lang = choices.includes("Français") ? "fr" : "en";
+  }
+
+  if (!choices.includes(lang === "fr" ? "Français" : "English")) {
+    lang = choices[0] === "Français" ? "fr" : "en";
+  }
+
+  $("language").value = lang === "fr" ? "Français" : "English";
+}
+
 $("country").onchange=()=>{
- state.country=$("country").value;
- $("rate").value=rate();
+  state.country=$("country").value;
+  $("rate").value=rate();
+  updateLanguages(true);
+  save();
+  fillPresets();
+  render();
+};
 
- const languages=countryLanguages[state.country] || ["Français"];
-
- $("language").innerHTML="";
-
- languages.forEach(language=>{
-   const option=document.createElement("option");
-   option.value=language;
-   option.textContent=language;
-   $("language").appendChild(option);
- });
-
- save();
+$("language").onchange=()=>{
+  lang=$("language").value==="Français"?"fr":"en";
+  save();
+  fillPresets();
+  render();
+  languePartage();
 };
 $("save").onclick=()=>{
  if(settings()){$("msg").textContent=t("saved");render()}
@@ -667,9 +742,6 @@ partager.onclick = async () => {
 
 document.getElementById("home").appendChild(zonePartage);
 languePartage();
-document.getElementById("lang").addEventListener(
-    "click", languePartage
-);
  if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
         navigator.serviceWorker.register("./sw.js")
