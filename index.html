@@ -464,7 +464,7 @@ function render(){
  $("lcdScreen").textContent=t("monthCost")+"\n"+money(z.c,30);
  $("lcdStatus").textContent=status?t(status):"";
  $("country").value=state.country;
- $("language").value = lang === "fr" ? "Français" : "English";
+ $("language").value = state.language || $("language").value;
  $("rate").value=rate();
  $("limit").value=state.limit;
  $("homeList").replaceChildren();
