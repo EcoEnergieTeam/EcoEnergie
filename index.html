@@ -370,13 +370,301 @@ const countryLanguages = {
   "Zimbabwe": ["English", "Shona", "Ndebele"]
 };
 const $=id=>document.getElementById(id);
-const t=k=>(lang==="fr"?fr:en)[k]||k;
+
+const translations = {
+  fr: fr,
+  en: en,
+
+  es: {
+    team: "Los aprendices inventores",
+    home: "Inicio",
+    devices: "Aparatos",
+    monitor: "Supervisión",
+    history: "Historial",
+    guide: "Guía",
+    add: "Añadir",
+    country: "País",
+    rate: "Tarifa",
+    limit: "Límite diario",
+    rateNote: "Precio por kWh",
+    save: "Guardar",
+    choose: "Elegir",
+    other: "Otro",
+    name: "Nombre",
+    power: "Potencia",
+    start: "Hora de inicio",
+    end: "Hora de finalización",
+    slot: "Horario",
+    remove: "Eliminar",
+    count: "Número de aparatos",
+    total: "Potencia total",
+    daily: "Consumo diario",
+    monthly: "Consumo mensual",
+    cost: "Coste diario",
+    monthCost: "Coste mensual",
+    empty: "Todavía no hay aparatos registrados.",
+    invalid: "Por favor, comprueba los datos introducidos.",
+    noSlots: "No hay horarios disponibles.",
+    saved: "Guardado correctamente.",
+    normal: "Consumo normal",
+    exceeded: "Límite de consumo superado",
+    connect: "Conectar pantalla LCD",
+    send: "Enviar a la pantalla",
+    unsupported: "Este navegador no admite la conexión.",
+    connected: "Pantalla conectada.",
+    failed: "Error de conexión.",
+    sent: "Datos enviados.",
+    close: "Cerrar",
+    open: "Abrir",
+    report: "Informe",
+    advice: "Consejos",
+    ranking: "Clasificación",
+    hours: "Horas",
+    steps: [
+      "Selecciona tu país y tu idioma.",
+      "Configura el precio de la electricidad.",
+      "Añade tus aparatos eléctricos.",
+      "Indica la potencia de cada aparato.",
+      "Define las horas de uso.",
+      "Consulta tu consumo diario y mensual.",
+      "Controla tu consumo para no superar el límite.",
+      "Consulta tu historial y tus informes."
+    ]
+  },
+
+  pt: {
+    team: "Os aprendizes inventores",
+    home: "Início",
+    devices: "Aparelhos",
+    monitor: "Monitoramento",
+    history: "Histórico",
+    guide: "Guia",
+    add: "Adicionar",
+    country: "País",
+    rate: "Tarifa",
+    limit: "Limite diário",
+    rateNote: "Preço por kWh",
+    save: "Guardar",
+    choose: "Escolher",
+    other: "Outro",
+    name: "Nome",
+    power: "Potência",
+    start: "Hora de início",
+    end: "Hora de término",
+    slot: "Horário",
+    remove: "Remover",
+    count: "Número de aparelhos",
+    total: "Potência total",
+    daily: "Consumo diário",
+    monthly: "Consumo mensal",
+    cost: "Custo diário",
+    monthCost: "Custo mensal",
+    empty: "Ainda não há aparelhos registados.",
+    invalid: "Verifique os dados introduzidos.",
+    noSlots: "Não há horários disponíveis.",
+    saved: "Guardado com sucesso.",
+    normal: "Consumo normal",
+    exceeded: "Limite de consumo ultrapassado",
+    connect: "Ligar ecrã LCD",
+    send: "Enviar para o ecrã",
+    unsupported: "Este navegador não suporta esta ligação.",
+    connected: "Ecrã ligado.",
+    failed: "Falha na ligação.",
+    sent: "Dados enviados.",
+    close: "Fechar",
+    open: "Abrir",
+    report: "Relatório",
+    advice: "Conselhos",
+    ranking: "Classificação",
+    hours: "Horas",
+    steps: [
+      "Selecione o seu país e o seu idioma.",
+      "Configure o preço da eletricidade.",
+      "Adicione os seus aparelhos elétricos.",
+      "Indique a potência de cada aparelho.",
+      "Defina os horários de utilização.",
+      "Consulte o consumo diário e mensal.",
+      "Controle o consumo para não ultrapassar o limite.",
+      "Consulte o histórico e os relatórios."
+    ]
+  },
+
+  ar: {
+    team: "المخترعون المتدربون",
+    home: "الرئيسية",
+    devices: "الأجهزة",
+    monitor: "المراقبة",
+    history: "السجل",
+    guide: "الدليل",
+    add: "إضافة",
+    country: "البلد",
+    rate: "التعرفة",
+    limit: "الحد اليومي",
+    rateNote: "السعر لكل كيلوواط ساعة",
+    save: "حفظ",
+    choose: "اختيار",
+    other: "أخرى",
+    name: "الاسم",
+    power: "القدرة",
+    start: "وقت البداية",
+    end: "وقت النهاية",
+    slot: "الفترة الزمنية",
+    remove: "حذف",
+    count: "عدد الأجهزة",
+    total: "القدرة الإجمالية",
+    daily: "الاستهلاك اليومي",
+    monthly: "الاستهلاك الشهري",
+    cost: "التكلفة اليومية",
+    monthCost: "التكلفة الشهرية",
+    empty: "لم تتم إضافة أي أجهزة بعد.",
+    invalid: "يرجى التحقق من البيانات المدخلة.",
+    noSlots: "لا توجد أوقات متاحة.",
+    saved: "تم الحفظ بنجاح.",
+    normal: "الاستهلاك طبيعي",
+    exceeded: "تم تجاوز حد الاستهلاك",
+    connect: "توصيل شاشة LCD",
+    send: "إرسال إلى الشاشة",
+    unsupported: "هذا المتصفح لا يدعم هذا الاتصال.",
+    connected: "الشاشة متصلة.",
+    failed: "فشل الاتصال.",
+    sent: "تم إرسال البيانات.",
+    close: "إغلاق",
+    open: "فتح",
+    report: "التقرير",
+    advice: "نصائح",
+    ranking: "الترتيب",
+    hours: "الساعات",
+    steps: [
+      "اختر بلدك ولغتك.",
+      "اضبط سعر الكهرباء.",
+      "أضف أجهزتك الكهربائية.",
+      "أدخل قدرة كل جهاز.",
+      "حدد أوقات الاستخدام.",
+      "اطلع على استهلاكك اليومي والشهري.",
+      "راقب استهلاكك حتى لا تتجاوز الحد.",
+      "راجع السجل والتقارير."
+    ]
+  },
+
+  sw: {
+    team: "Wavumbuzi wanaojifunza",
+    home: "Nyumbani",
+    devices: "Vifaa",
+    monitor: "Ufuatiliaji",
+    history: "Historia",
+    guide: "Mwongozo",
+    add: "Ongeza",
+    country: "Nchi",
+    rate: "Bei ya umeme",
+    limit: "Kikomo cha kila siku",
+    rateNote: "Bei kwa kWh",
+    save: "Hifadhi",
+    choose: "Chagua",
+    other: "Nyingine",
+    name: "Jina",
+    power: "Nguvu",
+    start: "Muda wa kuanza",
+    end: "Muda wa kumaliza",
+    slot: "Ratiba",
+    remove: "Ondoa",
+    count: "Idadi ya vifaa",
+    total: "Jumla ya nguvu",
+    daily: "Matumizi ya kila siku",
+    monthly: "Matumizi ya kila mwezi",
+    cost: "Gharama ya kila siku",
+    monthCost: "Gharama ya kila mwezi",
+    empty: "Bado hakuna vifaa vilivyosajiliwa.",
+    invalid: "Tafadhali hakiki taarifa ulizoingiza.",
+    noSlots: "Hakuna ratiba inayopatikana.",
+    saved: "Imehifadhiwa kikamilifu.",
+    normal: "Matumizi ya kawaida",
+    exceeded: "Kikomo cha matumizi kimevukwa",
+    connect: "Unganisha skrini ya LCD",
+    send: "Tuma kwenye skrini",
+    unsupported: "Kivinjari hiki hakiungi mkono muunganisho huu.",
+    connected: "Skrini imeunganishwa.",
+    failed: "Muunganisho umeshindwa.",
+    sent: "Taarifa zimetumwa.",
+    close: "Funga",
+    open: "Fungua",
+    report: "Ripoti",
+    advice: "Ushauri",
+    ranking: "Mpangilio",
+    hours: "Saa",
+    steps: [
+      "Chagua nchi yako na lugha yako.",
+      "Weka bei ya umeme.",
+      "Ongeza vifaa vyako vya umeme.",
+      "Weka nguvu ya kila kifaa.",
+      "Panga muda wa matumizi.",
+      "Angalia matumizi ya kila siku na kila mwezi.",
+      "Fuatilia matumizi ili usivuke kikomo.",
+      "Angalia historia na ripoti zako."
+    ]
+  }
+};
+
+
+const languageCodes = {
+  "Français": "fr",
+  "English": "en",
+  "Arabe": "ar",
+  "العربية": "ar",
+  "Tamazight": "zgh",
+  "Amazighe": "zgh",
+  "Português": "pt",
+  "Español": "es",
+  "Kiswahili": "sw",
+  "Amharique": "am",
+  "Tigrinya": "ti",
+  "Kirundi": "rn",
+  "Kinyarwanda": "rw",
+  "Malagasy": "mg",
+  "Chichewa": "ny",
+  "Sesotho": "st",
+  "Setswana": "tn",
+  "Afrikaans": "af",
+  "isiNdebele": "nr",
+  "isiXhosa": "xh",
+  "isiZulu": "zu",
+  "Sepedi": "nso",
+  "siSwati": "ss",
+  "Tshivenda": "ve",
+  "itsonga": "ts",
+  "South African Sign Language": "sfs",
+  "Comorien": "swb",
+  "Bamanankan": "bm",
+  "Bomu": "bmq",
+  "Bozo": "bzv",
+  "Dogon": "dts",
+  "Fulfulde": "ff",
+  "Hassaniya": "mey",
+  "Khassonké": "ka",
+  "Maninkakan": "man",
+  "Soninké": "snk",
+  "Songhay": "son",
+  "Syénara": "shz",
+  "Tamasheq": "tmh",
+  "Sango": "sg",
+  "Kreol Seselwa": "crs",
+  "Shona": "sn",
+  "Ndebele": "nd"
+};
+function t(key) {
+  const dictionary = translations[lang] || translations.fr;
+
+  return dictionary[key] ??
+         translations.fr[key] ??
+         key;
+}
+ 
 let lang="fr",page="home",slots=[],port=null,status="";
 let state={devices:[],logs:[],rates:{},country:"Togo",limit:5};
 try{
  const s=JSON.parse(localStorage.getItem("ecoV4")||"null");
  if(s&&typeof s==="object")state={...state,...s};
- lang=localStorage.getItem("ecoLang")==="en"?"en":"fr";
+ const savedLanguage = localStorage.getItem("ecoLang");
+lang = savedLanguage || "fr";
 }catch(e){}
 function n(v){const x=Number(v);return Number.isFinite(x)&&x>=0?x:0}
 if(!Array.isArray(state.devices))state.devices=[];
@@ -598,11 +886,13 @@ function updateLanguages(changeDefault = false) {
 
   $("language").value = selected;
 
-  if (selected === "Français") {
-    lang = "fr";
-  } else if (selected === "English") {
-    lang = "en";
-  }
+   lang = languageCodes[selected] || "fr";
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  state.language = selected;
+  save();
 }
 $("country").onchange=()=>{
   state.country=$("country").value;
@@ -622,13 +912,11 @@ $("language").onchange=()=>{
   const selected = $("language").value;
 
   state.language = selected;
-
-  if (selected === "Français") {
-    lang = "fr";
-  } else if (selected === "English") {
-    lang = "en";
-  }
-
+ 
+lang = languageCodes[selected] || "fr";
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+ 
   save();
   fillPresets();
   render();
@@ -684,9 +972,24 @@ $("send").onclick=async()=>{
  finally{if(writer)writer.releaseLock()}
  render();
 };
-$("country").value=state.country;
-$("country").dispatchEvent(new Event("change"));
- 
+$("country").value = state.country;
+updateLanguages(false);
+
+const savedChoice = state.language;
+if (savedChoice && countryLanguages[state.country].includes(savedChoice)) {
+  $("language").value = savedChoice;
+  lang = languageCodes[savedChoice] || "fr";
+} else {
+  lang = languageCodes[$("language").value] || "fr";
+  state.language = $("language").value;
+}
+
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+save();
+fillPresets();
+render();
 fillPresets();
 $("preset").value="0";
 $("preset").dispatchEvent(new Event("change"));
