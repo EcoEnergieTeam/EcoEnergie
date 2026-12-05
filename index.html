@@ -84,14 +84,6 @@ dialog::backdrop{background:#0008}
       <div class="stat"><small id="statMonthCostLabel">Coût par mois</small><strong id="statMonthCost">0</strong></div>
     </div>
     <div class="card">
-      <h3 id="settingsTitle">Paramètres de consommation</h3>
-      <div class="row">
-        <div><label id="tariffLabel" for="tariff">Tarif par kWh</label><input id="tariff" type="number" min="0" step="any"></div>
-        <div><label id="limitLabel" for="limit">Limite quotidienne (kWh)</label><input id="limit" type="number" min="0" step="any"></div>
-      </div>
-      <button class="btn" id="saveSettings">Enregistrer les paramètres</button>
-    </div>
-    <div class="card">
       <h3 id="shareTitle">Partager ÉcoÉnergie</h3>
       <p id="shareText">Partage le lien de l'application avec ton entourage.</p>
       <div class="actions"><button class="btn" id="shareButton">Partager</button><button class="btn secondary" id="copyButton">Copier le lien</button></div>
@@ -101,6 +93,17 @@ dialog::backdrop{background:#0008}
 
   <section class="page" id="devices">
     <h2 id="devicesTitle">Mes appareils</h2>
+    <section class="page" id="devices">
+  <h2 id="devicesTitle">Mes appareils</h2>
+
+  <div class="card">
+    <h3 id="settingsTitle">Paramètres de consommation</h3>
+    <div class="row">
+      <div><label id="tariffLabel" for="tariff">Tarif par kWh</label><input id="tariff" type="number" min="0" step="any"></div>
+      <div><label id="limitLabel" for="limit">Limite quotidienne (kWh)</label><input id="limit" type="number" min="0" step="any"></div>
+    </div>
+    <button class="btn" id="saveSettings">Enregistrer les paramètres</button>
+  </div>
     <div class="card">
       <h3 id="addTitle">Ajouter un appareil</h3>
       <label id="presetLabel" for="preset">Choisir un appareil</label>
