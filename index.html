@@ -3,1133 +3,440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
- <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#174d36">
+<link rel="manifest" href="./manifest.json">
 <title>ÉcoÉnergie</title>
 <style>
 *{box-sizing:border-box}
-:root{--dark:#174d36;--green:#328052;--light:#e5f2e5;--mint:#f2f8ef;--purple:#72539a;--gold:#d7b45b}
-body{margin:0;font:16px Arial,sans-serif;color:#183d2b;background:#edf5e9}
-header{background:linear-gradient(120deg,#174d36,#367e52,#568b55);color:white;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1,h2,h3,p{margin-top:0}header h1{margin:0}header small{display:block;margin-top:7px}
-button,input,select{font:inherit;border-radius:10px;padding:11px}
-button{border:0;background:var(--green);color:white;cursor:pointer;font-weight:bold}
-button:hover{filter:brightness(1.08)}
-nav{display:flex;flex-wrap:wrap;gap:7px;padding:12px;background:#cfe5cc}
-nav button{flex:1;background:#fff;color:var(--dark)}
+:root{--dark:#174d36;--green:#328052;--light:#e5f2e5;--gold:#d7b45b;--purple:#72539a;--white:#fff;--bg:#f3f7f2;--text:#203329;--muted:#64756a;--red:#b94343}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--dark);color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;font-size:12px;letter-spacing:1px}
+main{max-width:950px;margin:auto;padding:15px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px 0}
+nav button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap;background:#dce9dd;color:var(--dark)}
 nav button.active{background:var(--dark);color:white}
-main{max-width:1000px;margin:auto;padding:14px}
-section{display:none}section.active{display:block}
-.panel{background:#fff;border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 3px 14px #174d3615}
-.botanical{background:linear-gradient(120deg,#f7fbef,#e0efda);border:1px solid #c6ddbe;position:relative;overflow:hidden}
-.plants{font-size:30px;letter-spacing:5px;margin-bottom:8px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{background:#e8f3e3;border-radius:12px;padding:15px;border-left:4px solid #75a46b}
-.card:nth-child(2n){background:#f0eaf7;border-color:var(--purple)}
-.card strong{display:block;font-size:1.35rem;margin-top:8px}
-label{display:block;font-weight:bold;margin:14px 0 6px}
-input,select{width:100%;border:1px solid #abc7ad;background:#fff;color:#173d28}
-.full{display:block;width:100%;margin-top:12px}
-.item{padding:13px 0;border-bottom:1px solid #d9e6db}
-.danger{background:#a52e42}
-.secondary{background:var(--purple)}
-.note{font-size:14px;color:#4d6854}
-.lcd{background:#19392c;color:#b8ffbf;border:4px solid #56896a;border-radius:14px;padding:18px}
-.lcd .screen{background:#b5dcae;color:#173b25;border-radius:7px;padding:18px;font: bold 22px monospace;white-space:pre-wrap;min-height:90px}
-.lcd button{margin:4px 4px 4px 0}
-.warning{color:#a00025;font-weight:bold}
-.blink{animation:alert 1s infinite}
-@keyframes alert{0%,100%{background:#a52e42;color:white}50%{background:#ffb3bd;color:#650016}}
-.report{background:#f1edf7;border-left:4px solid var(--purple);padding:14px;border-radius:10px;margin:10px 0}
-dialog{border:0;border-radius:18px;max-width:600px;width:92%;max-height:85vh;overflow:auto;color:#183d2b}
-dialog::backdrop{background:#102a20aa}
-#msg{color:var(--purple);font-weight:bold}
- .lcd{background:#e8f1e5;color:#284b36;border:4px solid #a8c6a1;border-radius:14px;padding:18px}
-.lcd .screen{background:#f5f1df;color:#344b35;border-radius:7px;padding:18px;font:bold 22px monospace;white-space:pre-wrap;min-height:90px}
-.lcd button{margin:4px 4px 4px 0}
-header {
-    position: relative;
-    display: block;
-    text-align: center;
-    background: linear-gradient(
-        135deg,
-        #064b32,
-        #08754e,
-        #12965c
-    );
-    color: white;
-    padding: 32px 20px 85px;
-    border-radius: 0 0 32px 32px;
-    overflow: hidden;
-    box-shadow: 0 5px 18px #174d3633;
-}
-
-header h1 {
-    font-size: clamp(28px, 6vw, 44px);
-    letter-spacing: 1px;
-}
-
-header h1::before {
-    content: "🌱 ";
-}
-
-header small {
-    display: block;
-    margin-top: 12px;
-    font-size: 17px;
-    color: #e5f5df;
-    letter-spacing: 1px;
-}
-
-header::before {
-    content: "🌿";
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    font-size: 30px;
-    opacity: 0.7;
-    pointer-events: none;
-}
-
-header::after {
-    content: "🪴";
-    position: absolute;
-    bottom: 12px;
-    left: 16px;
-    font-size: 28px;
-    pointer-events: none;
-}
-
-#lang {
-    position: absolute;
-    bottom: 16px;
-    right: 18px;
-    background: #07563b;
-    color: white;
-    border: 2px solid #bce9a9;
-    border-radius: 30px;
-    padding: 10px 20px;
-    font-weight: bold;
-    box-shadow: 0 3px 8px #003b2544;
-} 
+button:disabled{opacity:.5}
+.page{display:none}.page.active{display:block}
+h2{color:var(--dark);font-size:21px}
+h3{color:var(--dark)}
+.card{background:white;border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #173d2410}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--light);border-radius:12px;padding:14px}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:21px;color:var(--dark);margin-top:7px;overflow-wrap:anywhere}
+label{display:block;font-weight:bold;font-size:13px;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd8cd;border-radius:9px;background:white;font-size:15px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.btn.secondary{background:#e4ece5;color:var(--dark)}
+.btn.danger{background:var(--red)}
+.item{border:1px solid #e0e9e1;border-radius:11px;padding:13px;margin:9px 0;background:#fff}
+.item strong{color:var(--dark)}
+.muted{color:var(--muted);font-size:13px}
+.notice{padding:12px;border-radius:10px;background:#fff4d8;margin:10px 0}
+.good{background:#e4f4e7}.bad{background:#fbe8e8}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+dialog{border:0;border-radius:14px;max-width:500px;width:90%;padding:20px}
+dialog::backdrop{background:#0008}
+#lcdStatus{font-size:13px;color:var(--muted)}
+@media(max-width:520px){main{padding:10px}.row{grid-template-columns:1fr}header h1{font-size:24px}.stat strong{font-size:18px}}
 </style>
 </head>
 <body>
 <header>
-<div><h1>ÉcoÉnergie</h1><small data-t="team"></small></div>
+  <h1>🌱 ÉcoÉnergie</h1>
+  <p>ÉCONOMISER • PROTÉGER • PRÉSERVER</p>
+  <p>Les apprentis inventeurs</p>
 </header>
-<nav id="nav"></nav>
 <main>
-<section id="home" class="active">
-<div class="panel botanical">
-<div class="plants">🌿 🪴 🌱</div>
-<h2 data-t="home"></h2>
+  <div class="card">
+    <div class="row">
+      <div>
+        <label id="countryLabel" for="country">Pays</label>
+        <select id="country"></select>
+      </div>
+      <div>
+        <label id="languageLabel" for="language">Langue de l'application</label>
+        <select id="language"></select>
+      </div>
+    </div>
+  </div>
 
-<div class="field">
-  <label for="country" data-t="country">Choisir mon pays</label>
-  <select id="country"></select>
-</div>
+  <nav>
+    <button class="active" data-page="home" id="navHome">Accueil</button>
+    <button data-page="devices" id="navDevices">Appareils</button>
+    <button data-page="monitor" id="navMonitor">Surveillance</button>
+    <button data-page="history" id="navHistory">Historique</button>
+    <button data-page="guide" id="navGuide">Guide</button>
+  </nav>
 
-<div class="field">
-  <label for="language">Langue de l'application</label>
-  <select id="language"></select>
-</div>
+  <section class="page active" id="home">
+    <h2 id="homeTitle">Tableau de bord</h2>
+    <div class="stats">
+      <div class="stat"><small id="statCountLabel">Nombre d'appareils</small><strong id="statCount">0</strong></div>
+      <div class="stat"><small id="statPowerLabel">Puissance totale</small><strong id="statPower">0 W</strong></div>
+      <div class="stat"><small id="statDailyLabel">Énergie par jour</small><strong id="statDaily">0 kWh</strong></div>
+      <div class="stat"><small id="statCostLabel">Coût par jour</small><strong id="statCost">0</strong></div>
+      <div class="stat"><small id="statMonthlyLabel">Énergie par mois</small><strong id="statMonthly">0 kWh</strong></div>
+      <div class="stat"><small id="statMonthCostLabel">Coût par mois</small><strong id="statMonthCost">0</strong></div>
+    </div>
+    <div class="card">
+      <h3 id="settingsTitle">Paramètres de consommation</h3>
+      <div class="row">
+        <div><label id="tariffLabel" for="tariff">Tarif par kWh</label><input id="tariff" type="number" min="0" step="any"></div>
+        <div><label id="limitLabel" for="limit">Limite quotidienne (kWh)</label><input id="limit" type="number" min="0" step="any"></div>
+      </div>
+      <button class="btn" id="saveSettings">Enregistrer les paramètres</button>
+    </div>
+    <div class="card">
+      <h3 id="shareTitle">Partager ÉcoÉnergie</h3>
+      <p id="shareText">Partage le lien de l'application avec ton entourage.</p>
+      <div class="actions"><button class="btn" id="shareButton">Partager</button><button class="btn secondary" id="copyButton">Copier le lien</button></div>
+      <div id="qrArea"></div>
+    </div>
+  </section>
 
-<div id="stats" class="cards"></div>
-<button class="full" id="goDevices" data-t="add"></button>
-<button class="guide" id="guide" hidden data-t="guide"></button>
-</div>
-<div class="panel"><h3 data-t="devices"></h3><div id="homeList"></div></div>
-<div class="panel lcd">
-<h2>LCD</h2>
-<div class="screen" id="lcdScreen"></div>
-<button id="connect" data-t="connect"></button>
-<button id="send" data-t="send"></button>
-<p id="lcdStatus" role="status"></p>
-</div>
-</section>
+  <section class="page" id="devices">
+    <h2 id="devicesTitle">Mes appareils</h2>
+    <div class="card">
+      <h3 id="addTitle">Ajouter un appareil</h3>
+      <label id="presetLabel" for="preset">Choisir un appareil</label>
+      <select id="preset"></select>
+      <label id="deviceNameLabel" for="deviceName">Nom de l'appareil</label>
+      <input id="deviceName" maxlength="60" placeholder="Ex. Ventilateur du salon">
+      <div class="row">
+        <div><label id="powerLabel" for="power">Puissance</label><input id="power" type="number" min="0" step="any"></div>
+        <div><label id="unitLabel" for="unit">Unité</label><select id="unit"><option value="W">W</option><option value="kW">kW</option><option value="MW">MW</option></select></div>
+      </div>
+      <h3 id="scheduleTitle">Horaires d'utilisation</h3>
+      <div class="row">
+        <div><label id="startLabel" for="start">Heure de début</label><input id="start" type="time" value="08:00"></div>
+        <div><label id="endLabel" for="end">Heure de fin</label><input id="end" type="time" value="10:00"></div>
+      </div>
+      <button class="btn" id="addDevice">Ajouter l'appareil</button>
+    </div>
+    <div id="deviceList"></div>
+  </section>
 
-<section id="devices">
-<div class="panel">
-<h2 data-t="devices"></h2>
+  <section class="page" id="monitor">
+    <h2 id="monitorTitle">Surveillance de la consommation</h2>
+    <div id="monitorResult" class="card"></div>
+  </section>
 
-<label for="rate" data-t="rate"></label>
-<input id="rate" type="number" min="0" step="any">
-<label for="limit" data-t="limit"></label>
-<input id="limit" type="number" min="0" step="any">
-<p class="note" data-t="rateNote"></p>
-<button id="save" class="full" data-t="save"></button>
-</div>
-<div class="panel">
-<h3 data-t="add"></h3>
-<label for="preset" data-t="choose"></label>
-<select id="preset"></select>
-<label for="name" data-t="name"></label>
-<input id="name" maxlength="80">
-<label for="power" data-t="power"></label>
-<input id="power" type="number" min="0.01" step="any">
-<label for="start" data-t="start"></label>
-<input id="start" type="time" value="08:00">
-<label for="end" data-t="end"></label>
-<input id="end" type="time" value="10:00">
-<button id="slot" class="full" data-t="slot"></button>
-<div id="slots"></div>
-<button id="add" class="full" data-t="add"></button>
-<p id="msg" role="status"></p>
-</div>
-<div class="panel"><h3 data-t="devices"></h3><div id="deviceList"></div></div>
-</section>
+  <section class="page" id="history">
+    <h2 id="historyTitle">Historique des analyses</h2>
+    <div class="actions"><button class="btn danger" id="clearHistory">Tout supprimer</button></div>
+    <div id="historyList"></div>
+  </section>
 
-<section id="monitor">
-<div class="panel"><h2 data-t="monitor"></h2><div id="monitorBody"></div></div>
-</section>
-<section id="history">
-<div class="panel"><h2 data-t="history"></h2><div id="logs"></div></div>
-</section>
+  <section class="page" id="guide">
+    <h2 id="guideTitle">Guide d'utilisation</h2>
+    <div id="guideContent" class="card"></div>
+    <div class="card">
+      <h3 id="lcdTitle">Écran LCD Arduino</h3>
+      <p id="lcdDescription">Connecte ton écran compatible depuis un navigateur prenant en charge Web Serial.</p>
+      <p id="lcdStatus">Écran LCD non connecté.</p>
+      <div class="actions">
+        <button class="btn" id="connectLCD">Connecter le LCD</button>
+        <button class="btn secondary" id="sendLCD">Envoyer les données</button>
+      </div>
+    </div>
+  </section>
 </main>
-
-<dialog id="modal">
-<h2 id="modalTitle"></h2>
-<div id="modalBody"></div>
-<button id="close" class="full" data-t="close"></button>
-</dialog>
-
+<footer>ÉcoÉnergie — Les apprentis inventeurs</footer>
 <script>
-"use strict";
-const fr={
-team:"Les apprentis inventeurs",home:"Accueil",devices:"Appareils",
-monitor:"Surveillance",history:"Historique",guide:"Mode d’utilisation",
-add:"Ajouter un appareil",country:"Pays et devise",rate:"Tarif par kWh",
-limit:"Limite quotidienne (kWh)",rateNote:"Tarif indicatif et modifiable selon votre fournisseur.",
-save:"Enregistrer les réglages",choose:"Choisir un appareil",other:"Autre appareil",
-name:"Nom de l’appareil",power:"Puissance (W)",start:"Heure de début",
-end:"Heure de fin",slot:"Ajouter un créneau",remove:"Supprimer",
-count:"Nombre d’appareils",total:"Puissance totale",daily:"Consommation/jour",
-monthly:"Consommation/mois",cost:"Coût/jour",monthCost:"Coût mensuel",
-empty:"Aucun élément.",invalid:"Vérifie les valeurs saisies.",
-noSlots:"Ajoute au moins un créneau.",saved:"Réglages enregistrés.",
-normal:"Consommation dans la limite.",exceeded:"Limite dépassée",
-connect:"Connecter le LCD",send:"Envoyer au LCD",
-unsupported:"Connexion série non prise en charge.",
-connected:"LCD connecté.",failed:"Connexion ou envoi impossible.",
-sent:"Données envoyées.",close:"Fermer",open:"Ouvrir le rapport",
-report:"Rapport d’analyse",advice:"Conseils ciblés",
-ranking:"Classement des consommateurs",hours:"Durée",
-steps:[
-"Ouvrir l’application et aller dans Appareils.",
-"Choisir le pays, vérifier le tarif et fixer la limite.",
-"Sélectionner un appareil et vérifier son nom et sa puissance.",
-"Ajouter les créneaux horaires, puis ajouter l’appareil.",
-"Revenir à l’accueil pour voir le tableau de bord.",
-"Consulter Surveillance pour identifier les appareils à réduire.",
-"Consulter Historique pour rouvrir les analyses.",
-"Utiliser le LCD depuis l’accueil."
-]
-};
-const en={
-team:"The apprentice inventors",home:"Home",devices:"Devices",
-monitor:"Monitoring",history:"History",guide:"User guide",
-add:"Add a device",country:"Country and currency",rate:"Price per kWh",
-limit:"Daily limit (kWh)",rateNote:"Indicative rate, editable to match your supplier.",
-save:"Save settings",choose:"Choose a device",other:"Other device",
-name:"Device name",power:"Power (W)",start:"Start time",
-end:"End time",slot:"Add time slot",remove:"Delete",
-count:"Number of devices",total:"Total power",daily:"Daily consumption",
-monthly:"Monthly consumption",cost:"Daily cost",monthCost:"Monthly cost",
-empty:"No items.",invalid:"Check the values entered.",
-noSlots:"Add at least one time slot.",saved:"Settings saved.",
-normal:"Consumption within the limit.",exceeded:"Limit exceeded",
-connect:"Connect LCD",send:"Send to LCD",
-unsupported:"Serial connection is not supported.",
-connected:"LCD connected.",failed:"Connection or transmission failed.",
-sent:"Data sent.",close:"Close",open:"Open report",
-report:"Analysis report",advice:"Targeted advice",
-ranking:"Consumer ranking",hours:"Duration",
-steps:[
-"Open the application and go to Devices.",
-"Select the country, check the tariff and set the limit.",
-"Select a device and check its name and power.",
-"Add time slots, then add the device.",
-"Return home to view the dashboard.",
-"Open Monitoring to identify which devices to reduce.",
-"Open History to review saved analyses.",
-"Use the LCD from Home."
-] 
-}; 
- 
-const countries = {
-  "Afrique du Sud": ["ZAR", 0, "🇿🇦"],
-  "Algérie": ["DZD", 0, "🇩🇿"],
-  "Angola": ["AOA", 0, "🇦🇴"],
-  "Bénin": ["XOF", 125, "🇧🇯"],
-  "Botswana": ["BWP", 0, "🇧🇼"],
-  "Burkina Faso": ["XOF", 125, "🇧🇫"],
-  "Burundi": ["BIF", 0, "🇧🇮"],
-  "Cabo Verde": ["CVE", 0, "🇨🇻"],
-  "Cameroun": ["XAF", 80, "🇨🇲"],
-  "Comores": ["KMF", 0, "🇰🇲"],
-  "Congo": ["XAF", 80, "🇨🇬"],
-  "Côte d’Ivoire": ["XOF", 125, "🇨🇮"],
-  "Djibouti": ["DJF", 0, "🇩🇯"],
-  "Égypte": ["EGP", 0, "🇪🇬"],
-  "Érythrée": ["ERN", 0, "🇪🇷"],
-  "Eswatini": ["SZL", 0, "🇸🇿"],
-  "Éthiopie": ["ETB", 0, "🇪🇹"],
-  "Gabon": ["XAF", 80, "🇬🇦"],
-  "Gambie": ["GMD", 0, "🇬🇲"],
-  "Ghana": ["GHS", 0, "🇬🇭"],
-  "Guinée": ["GNF", 0, "🇬🇳"],
-  "Guinée-Bissau": ["XOF", 125, "🇬🇼"],
-  "Guinée équatoriale": ["XAF", 80, "🇬🇶"],
-  "Kenya": ["KES", 0, "🇰🇪"],
-  "Lesotho": ["LSL", 0, "🇱🇸"],
-  "Liberia": ["LRD", 0, "🇱🇷"],
-  "Libye": ["LYD", 0, "🇱🇾"],
-  "Madagascar": ["MGA", 0, "🇲🇬"],
-  "Malawi": ["MWK", 0, "🇲🇼"],
-  "Mali": ["XOF", 125, "🇲🇱"],
-  "Maroc": ["MAD", 0, "🇲🇦"],
-  "Maurice": ["MUR", 0, "🇲🇺"],
-  "Mauritanie": ["MRU", 0, "🇲🇷"],
-  "Mozambique": ["MZN", 0, "🇲🇿"],
-  "Namibie": ["NAD", 0, "🇳🇦"],
-  "Niger": ["XOF", 125, "🇳🇪"],
-  "Nigeria": ["NGN", 0, "🇳🇬"],
-  "Ouganda": ["UGX", 0, "🇺🇬"],
-  "République centrafricaine": ["XAF", 80, "🇨🇫"],
-  "République démocratique du Congo": ["CDF", 0, "🇨🇩"],
-  "Rwanda": ["RWF", 0, "🇷🇼"],
-  "São Tomé-et-Príncipe": ["STN", 0, "🇸🇹"],
-  "Sénégal": ["XOF", 125, "🇸🇳"],
-  "Seychelles": ["SCR", 0, "🇸🇨"],
-  "Sierra Leone": ["SLE", 0, "🇸🇱"],
-  "Somalie": ["SOS", 0, "🇸🇴"],
-  "Soudan": ["SDG", 0, "🇸🇩"],
-  "Soudan du Sud": ["SSP", 0, "🇸🇸"],
-  "Tanzanie": ["TZS", 0, "🇹🇿"],
-  "Tchad": ["XAF", 80, "🇹🇩"],
-  "Togo": ["XOF", 125, "🇹🇬"],
-  "Tunisie": ["TND", 0, "🇹🇳"],
-  "Zambie": ["ZMW", 0, "🇿🇲"],
-  "Zimbabwe": ["ZWG", 0, "🇿🇼"]
-};
-const countryLanguages = {
-  "Afrique du Sud": ["Afrikaans", "English", "isiNdebele", "isiXhosa", "isiZulu", "Sepedi", "Sesotho", "Setswana", "siSwati", "Tshivenda", "Xitsonga", "South African Sign Language"],
-  "Algérie": ["Arabe", "Tamazight"],
-  "Angola": ["Português"],
-  "Bénin": ["Français"],
-  "Botswana": ["English"],
-  "Burkina Faso": ["Français"],
-  "Burundi": ["Kirundi", "Français", "English"],
-  "Cabo Verde": ["Português"],
-  "Cameroun": ["Français", "English"],
-  "Comores": ["Arabe", "Comorien", "Français"],
-  "Congo": ["Français"],
-  "Côte d’Ivoire": ["Français"],
-  "Djibouti": ["Arabe", "Français"],
-  "Égypte": ["Arabe"],
-  "Érythrée": ["Tigrinya", "Arabe", "English"],
-  "Eswatini": ["siSwati", "English"],
-  "Éthiopie": ["Amharique"],
-  "Gabon": ["Français"],
-  "Gambie": ["English"],
-  "Ghana": ["English"],
-  "Guinée": ["Français"],
-  "Guinée-Bissau": ["Português"],
-  "Guinée équatoriale": ["Español", "Français", "Português"],
-  "Kenya": ["Kiswahili", "English"],
-  "Lesotho": ["Sesotho", "English"],
-  "Liberia": ["English"],
-  "Libye": ["Arabe"],
-  "Madagascar": ["Malagasy", "Français"],
-  "Malawi": ["English", "Chichewa"],
-  "Mali": ["Bamanankan", "Bomu", "Bozo", "Dogon", "Fulfulde", "Hassaniya", "Khassonké", "Maninkakan", "Soninké", "Songhay", "Syénara", "Tamasheq"],
-  "Maroc": ["Arabe", "Amazighe"],
-  "Maurice": ["English"],
-  "Mauritanie": ["Arabe"],
-  "Mozambique": ["Português"],
-  "Namibie": ["English"],
-  "Niger": ["Français"],
-  "Nigeria": ["English"],
-  "Ouganda": ["English", "Kiswahili"],
-  "République centrafricaine": ["Sango", "Français"],
-  "République démocratique du Congo": ["Français"],
-  "Rwanda": ["Kinyarwanda", "English", "Français", "Kiswahili"],
-  "São Tomé-et-Príncipe": ["Português"],
-  "Sénégal": ["Français"],
-  "Seychelles": ["Kreol Seselwa", "English", "Français"],
-  "Sierra Leone": ["English"],
-  "Somalie": ["Somali", "Arabe"],
-  "Soudan": ["Arabe", "English"],
-  "Soudan du Sud": ["English"],
-  "Tanzanie": ["Kiswahili", "English"],
-  "Tchad": ["Arabe", "Français"],
-  "Togo": ["Français"],
-  "Tunisie": ["Arabe"],
-  "Zambie": ["English"],
-  "Zimbabwe": ["English", "Shona", "Ndebele"]
-};
-const $=id=>document.getElementById(id);
 
-const translations = {
-  fr: fr,
-  en: en,
-
-  es: {
-    team: "Los aprendices inventores",
-    home: "Inicio",
-    devices: "Aparatos",
-    monitor: "Supervisión",
-    history: "Historial",
-    guide: "Guía",
-    add: "Añadir",
-    country: "País",
-    rate: "Tarifa",
-    limit: "Límite diario",
-    rateNote: "Precio por kWh",
-    save: "Guardar",
-    choose: "Elegir",
-    other: "Otro",
-    name: "Nombre",
-    power: "Potencia",
-    start: "Hora de inicio",
-    end: "Hora de finalización",
-    slot: "Horario",
-    remove: "Eliminar",
-    count: "Número de aparatos",
-    total: "Potencia total",
-    daily: "Consumo diario",
-    monthly: "Consumo mensual",
-    cost: "Coste diario",
-    monthCost: "Coste mensual",
-    empty: "Todavía no hay aparatos registrados.",
-    invalid: "Por favor, comprueba los datos introducidos.",
-    noSlots: "No hay horarios disponibles.",
-    saved: "Guardado correctamente.",
-    normal: "Consumo normal",
-    exceeded: "Límite de consumo superado",
-    connect: "Conectar pantalla LCD",
-    send: "Enviar a la pantalla",
-    unsupported: "Este navegador no admite la conexión.",
-    connected: "Pantalla conectada.",
-    failed: "Error de conexión.",
-    sent: "Datos enviados.",
-    close: "Cerrar",
-    open: "Abrir",
-    report: "Informe",
-    advice: "Consejos",
-    ranking: "Clasificación",
-    hours: "Horas",
-    steps: [
-      "Selecciona tu país y tu idioma.",
-      "Configura el precio de la electricidad.",
-      "Añade tus aparatos eléctricos.",
-      "Indica la potencia de cada aparato.",
-      "Define las horas de uso.",
-      "Consulta tu consumo diario y mensual.",
-      "Controla tu consumo para no superar el límite.",
-      "Consulta tu historial y tus informes."
-    ]
-  },
-
-  pt: {
-    team: "Os aprendizes inventores",
-    home: "Início",
-    devices: "Aparelhos",
-    monitor: "Monitoramento",
-    history: "Histórico",
-    guide: "Guia",
-    add: "Adicionar",
-    country: "País",
-    rate: "Tarifa",
-    limit: "Limite diário",
-    rateNote: "Preço por kWh",
-    save: "Guardar",
-    choose: "Escolher",
-    other: "Outro",
-    name: "Nome",
-    power: "Potência",
-    start: "Hora de início",
-    end: "Hora de término",
-    slot: "Horário",
-    remove: "Remover",
-    count: "Número de aparelhos",
-    total: "Potência total",
-    daily: "Consumo diário",
-    monthly: "Consumo mensal",
-    cost: "Custo diário",
-    monthCost: "Custo mensal",
-    empty: "Ainda não há aparelhos registados.",
-    invalid: "Verifique os dados introduzidos.",
-    noSlots: "Não há horários disponíveis.",
-    saved: "Guardado com sucesso.",
-    normal: "Consumo normal",
-    exceeded: "Limite de consumo ultrapassado",
-    connect: "Ligar ecrã LCD",
-    send: "Enviar para o ecrã",
-    unsupported: "Este navegador não suporta esta ligação.",
-    connected: "Ecrã ligado.",
-    failed: "Falha na ligação.",
-    sent: "Dados enviados.",
-    close: "Fechar",
-    open: "Abrir",
-    report: "Relatório",
-    advice: "Conselhos",
-    ranking: "Classificação",
-    hours: "Horas",
-    steps: [
-      "Selecione o seu país e o seu idioma.",
-      "Configure o preço da eletricidade.",
-      "Adicione os seus aparelhos elétricos.",
-      "Indique a potência de cada aparelho.",
-      "Defina os horários de utilização.",
-      "Consulte o consumo diário e mensal.",
-      "Controle o consumo para não ultrapassar o limite.",
-      "Consulte o histórico e os relatórios."
-    ]
-  },
-
-  ar: {
-    team: "المخترعون المتدربون",
-    home: "الرئيسية",
-    devices: "الأجهزة",
-    monitor: "المراقبة",
-    history: "السجل",
-    guide: "الدليل",
-    add: "إضافة",
-    country: "البلد",
-    rate: "التعرفة",
-    limit: "الحد اليومي",
-    rateNote: "السعر لكل كيلوواط ساعة",
-    save: "حفظ",
-    choose: "اختيار",
-    other: "أخرى",
-    name: "الاسم",
-    power: "القدرة",
-    start: "وقت البداية",
-    end: "وقت النهاية",
-    slot: "الفترة الزمنية",
-    remove: "حذف",
-    count: "عدد الأجهزة",
-    total: "القدرة الإجمالية",
-    daily: "الاستهلاك اليومي",
-    monthly: "الاستهلاك الشهري",
-    cost: "التكلفة اليومية",
-    monthCost: "التكلفة الشهرية",
-    empty: "لم تتم إضافة أي أجهزة بعد.",
-    invalid: "يرجى التحقق من البيانات المدخلة.",
-    noSlots: "لا توجد أوقات متاحة.",
-    saved: "تم الحفظ بنجاح.",
-    normal: "الاستهلاك طبيعي",
-    exceeded: "تم تجاوز حد الاستهلاك",
-    connect: "توصيل شاشة LCD",
-    send: "إرسال إلى الشاشة",
-    unsupported: "هذا المتصفح لا يدعم هذا الاتصال.",
-    connected: "الشاشة متصلة.",
-    failed: "فشل الاتصال.",
-    sent: "تم إرسال البيانات.",
-    close: "إغلاق",
-    open: "فتح",
-    report: "التقرير",
-    advice: "نصائح",
-    ranking: "الترتيب",
-    hours: "الساعات",
-    steps: [
-      "اختر بلدك ولغتك.",
-      "اضبط سعر الكهرباء.",
-      "أضف أجهزتك الكهربائية.",
-      "أدخل قدرة كل جهاز.",
-      "حدد أوقات الاستخدام.",
-      "اطلع على استهلاكك اليومي والشهري.",
-      "راقب استهلاكك حتى لا تتجاوز الحد.",
-      "راجع السجل والتقارير."
-    ]
-  },
-
-  sw: {
-    team: "Wavumbuzi wanaojifunza",
-    home: "Nyumbani",
-    devices: "Vifaa",
-    monitor: "Ufuatiliaji",
-    history: "Historia",
-    guide: "Mwongozo",
-    add: "Ongeza",
-    country: "Nchi",
-    rate: "Bei ya umeme",
-    limit: "Kikomo cha kila siku",
-    rateNote: "Bei kwa kWh",
-    save: "Hifadhi",
-    choose: "Chagua",
-    other: "Nyingine",
-    name: "Jina",
-    power: "Nguvu",
-    start: "Muda wa kuanza",
-    end: "Muda wa kumaliza",
-    slot: "Ratiba",
-    remove: "Ondoa",
-    count: "Idadi ya vifaa",
-    total: "Jumla ya nguvu",
-    daily: "Matumizi ya kila siku",
-    monthly: "Matumizi ya kila mwezi",
-    cost: "Gharama ya kila siku",
-    monthCost: "Gharama ya kila mwezi",
-    empty: "Bado hakuna vifaa vilivyosajiliwa.",
-    invalid: "Tafadhali hakiki taarifa ulizoingiza.",
-    noSlots: "Hakuna ratiba inayopatikana.",
-    saved: "Imehifadhiwa kikamilifu.",
-    normal: "Matumizi ya kawaida",
-    exceeded: "Kikomo cha matumizi kimevukwa",
-    connect: "Unganisha skrini ya LCD",
-    send: "Tuma kwenye skrini",
-    unsupported: "Kivinjari hiki hakiungi mkono muunganisho huu.",
-    connected: "Skrini imeunganishwa.",
-    failed: "Muunganisho umeshindwa.",
-    sent: "Taarifa zimetumwa.",
-    close: "Funga",
-    open: "Fungua",
-    report: "Ripoti",
-    advice: "Ushauri",
-    ranking: "Mpangilio",
-    hours: "Saa",
-    steps: [
-      "Chagua nchi yako na lugha yako.",
-      "Weka bei ya umeme.",
-      "Ongeza vifaa vyako vya umeme.",
-      "Weka nguvu ya kila kifaa.",
-      "Panga muda wa matumizi.",
-      "Angalia matumizi ya kila siku na kila mwezi.",
-      "Fuatilia matumizi ili usivuke kikomo.",
-      "Angalia historia na ripoti zako."
-    ]
-  
-  },
-
-  am: {
-    home: "መነሻ",
-    devices: "መሳሪያዎች",
-    monitor: "ክትትል",
-    history: "ታሪክ",
-    guide: "መመሪያ",
-    add: "ጨምር",
-    country: "አገር",
-    save: "አስቀምጥ",
-    power: "ኃይል",
-    daily: "ዕለታዊ ፍጆታ",
-    monthly: "ወርሃዊ ፍጆታ",
-    exceeded: "የፍጆታ ገደቡ አልፏል"
-  },
-
-  rw: {
-    home: "Ahabanza",
-    devices: "Ibikoresho",
-    monitor: "Gukurikirana",
-    history: "Amateka",
-    guide: "Imfashanyigisho",
-    add: "Ongeraho",
-    country: "Igihugu",
-    save: "Bika",
-    power: "Ingufu",
-    daily: "Ikoreshwa rya buri munsi",
-    monthly: "Ikoreshwa rya buri kwezi",
-    exceeded: "Umupaka w'ikoreshwa warenze"
-  },
-
-  af: {
-    home: "Tuis",
-    devices: "Toestelle",
-    monitor: "Monitering",
-    history: "Geskiedenis",
-    guide: "Gids",
-    add: "Voeg by",
-    country: "Land",
-    save: "Stoor",
-    power: "Krag",
-    daily: "Daaglikse verbruik",
-    monthly: "Maandelikse verbruik",
-    exceeded: "Verbruikslimiet oorskry"
-  },
-
-  zu: {
-    home: "Ekhaya",
-    devices: "Imishini",
-    monitor: "Ukuqapha",
-    history: "Umlando",
-    guide: "Umhlahlandlela",
-    add: "Engeza",
-    country: "Izwe",
-    save: "Londoloza",
-    power: "Amandla",
-    daily: "Ukusetshenziswa kwansuku zonke",
-    monthly: "Ukusetshenziswa kwanyanga zonke",
-    exceeded: "Umkhawulo wokusetshenziswa weqiwe"
-  }
-};
-
-
-
-const languageCodes = {
-  "Français": "fr",
-  "English": "en",
-  "Arabe": "ar",
-  "العربية": "ar",
-  "Tamazight": "zgh",
-  "Amazighe": "zgh",
-  "Português": "pt",
-  "Español": "es",
-  "Kiswahili": "sw",
-  "Amharique": "am",
-  "Tigrinya": "ti",
-  "Kirundi": "rn",
-  "Kinyarwanda": "rw",
-  "Malagasy": "mg",
-  "Chichewa": "ny",
-  "Sesotho": "st",
-  "Setswana": "tn",
-  "Afrikaans": "af",
-  "isiNdebele": "nr",
-  "isiXhosa": "xh",
-  "isiZulu": "zu",
-  "Sepedi": "nso",
-  "siSwati": "ss",
-  "Tshivenda": "ve",
-  "itsonga": "ts",
-  "South African Sign Language": "sfs",
-  "Comorien": "swb",
-  "Bamanankan": "bm",
-  "Bomu": "bmq",
-  "Bozo": "bzv",
-  "Dogon": "dts",
-  "Fulfulde": "ff",
-  "Hassaniya": "mey",
-  "Khassonké": "ka",
-  "Maninkakan": "man",
-  "Soninké": "snk",
-  "Songhay": "son",
-  "Syénara": "shz",
-  "Tamasheq": "tmh",
-  "Sango": "sg",
-  "Kreol Seselwa": "crs",
-  "Shona": "sn",
-  "Ndebele": "nd"
-};
-function t(key) {
-  const dictionary = translations[lang] || translations.fr;
-
-  return dictionary[key] ??
-         translations.fr[key] ??
-         key;
+ const $=id=>document.getElementById(id);
+const dictionaries={
+fr:{
+home:"Accueil",devices:"Appareils",monitor:"Surveillance",history:"Historique",guide:"Guide",
+homeTitle:"Tableau de bord",devicesTitle:"Mes appareils",monitorTitle:"Surveillance de la consommation",historyTitle:"Historique des analyses",guideTitle:"Guide d'utilisation",
+country:"Pays",language:"Langue de l'application",count:"Nombre d'appareils",power:"Puissance totale",daily:"Énergie par jour",cost:"Coût par jour",monthly:"Énergie par mois",monthCost:"Coût par mois",
+settings:"Paramètres de consommation",tariff:"Tarif par kWh",limit:"Limite quotidienne (kWh)",saveSettings:"Enregistrer les paramètres",
+share:"Partager ÉcoÉnergie",shareText:"Partage le lien de l'application avec ton entourage.",shareButton:"Partager",copy:"Copier le lien",
+add:"Ajouter un appareil",preset:"Choisir un appareil",deviceName:"Nom de l'appareil",powerLabel:"Puissance",unit:"Unité",schedule:"Horaires d'utilisation",start:"Heure de début",end:"Heure de fin",addButton:"Ajouter l'appareil",
+lcd:"Écran LCD Arduino",lcdDescription:"Connecte ton écran compatible depuis un navigateur prenant en charge Web Serial.",lcdOff:"Écran LCD non connecté.",connect:"Connecter le LCD",send:"Envoyer les données",
+allDelete:"Tout supprimer",emptyDevices:"Aucun appareil enregistré.",emptyHistory:"Aucune analyse enregistrée.",saved:"Paramètres enregistrés.",added:"Appareil ajouté.",deleted:"Appareil supprimé.",confirmDelete:"Veux-tu vraiment supprimer cet élément ?",confirmClear:"Veux-tu vraiment supprimer tout l'historique ?",invalid:"Vérifie les valeurs saisies.",overlap:"Cet horaire chevauche celui d'un autre appareil.",limitOk:"Ta consommation respecte la limite quotidienne.",limitOver:"Ta consommation dépasse la limite quotidienne.",advice:"Réduction conseillée",hours:"heures par jour",dailyUse:"Utilisation quotidienne",remove:"Supprimer",open:"Ouvrir",total:"Total",guideText:"1. Choisis ton pays et ta langue. 2. Règle le tarif de l'électricité et ta limite quotidienne. 3. Ajoute tes appareils avec leur puissance et leurs horaires. 4. Consulte le tableau de bord et la surveillance. 5. Retrouve tes anciennes analyses dans l'historique.",currency:"Monnaie",currencyUnit:"FCFA"
+},
+en:{
+home:"Home",devices:"Appliances",monitor:"Monitoring",history:"History",guide:"Guide",
+homeTitle:"Dashboard",devicesTitle:"My appliances",monitorTitle:"Energy monitoring",historyTitle:"Analysis history",guideTitle:"User guide",
+country:"Country",language:"Application language",count:"Number of appliances",power:"Total power",daily:"Energy per day",cost:"Cost per day",monthly:"Energy per month",monthCost:"Cost per month",
+settings:"Energy settings",tariff:"Price per kWh",limit:"Daily limit (kWh)",saveSettings:"Save settings",
+share:"Share EcoEnergy",shareText:"Share the application link with others.",shareButton:"Share",copy:"Copy link",
+add:"Add an appliance",preset:"Choose an appliance",deviceName:"Appliance name",powerLabel:"Power",unit:"Unit",schedule:"Usage schedule",start:"Start time",end:"End time",addButton:"Add appliance",
+lcd:"Arduino LCD screen",lcdDescription:"Connect your compatible screen using a browser that supports Web Serial.",lcdOff:"LCD screen not connected.",connect:"Connect LCD",send:"Send data",
+allDelete:"Delete all",emptyDevices:"No appliances saved.",emptyHistory:"No analysis saved.",saved:"Settings saved.",added:"Appliance added.",deleted:"Appliance deleted.",confirmDelete:"Do you really want to delete this item?",confirmClear:"Do you really want to delete all history?",invalid:"Please check the entered values.",overlap:"This schedule overlaps another appliance's schedule.",limitOk:"Your energy use is within the daily limit.",limitOver:"Your energy use exceeds the daily limit.",advice:"Recommended reduction",hours:"hours per day",dailyUse:"Daily use",remove:"Delete",open:"Open",total:"Total",guideText:"1. Choose your country and language. 2. Set the electricity price and daily limit. 3. Add appliances with their power and schedules. 4. Check the dashboard and monitoring page. 5. Find previous analyses in history.",currency:"Currency",currencyUnit:"FCFA"
+},
+es:{
+home:"Inicio",devices:"Aparatos",monitor:"Supervisión",history:"Historial",guide:"Guía",
+homeTitle:"Panel de control",devicesTitle:"Mis aparatos",monitorTitle:"Control del consumo",historyTitle:"Historial de análisis",guideTitle:"Guía de uso",
+country:"País",language:"Idioma de la aplicación",count:"Número de aparatos",power:"Potencia total",daily:"Energía diaria",cost:"Coste diario",monthly:"Energía mensual",monthCost:"Coste mensual",
+settings:"Ajustes de consumo",tariff:"Precio por kWh",limit:"Límite diario (kWh)",saveSettings:"Guardar ajustes",
+share:"Compartir EcoEnergy",shareText:"Comparte el enlace de la aplicación.",shareButton:"Compartir",copy:"Copiar enlace",
+add:"Añadir un aparato",preset:"Elegir un aparato",deviceName:"Nombre del aparato",powerLabel:"Potencia",unit:"Unidad",schedule:"Horario de uso",start:"Hora de inicio",end:"Hora de finalización",addButton:"Añadir aparato",
+lcd:"Pantalla LCD Arduino",lcdDescription:"Conecta una pantalla compatible desde un navegador que admita Web Serial.",lcdOff:"Pantalla LCD no conectada.",connect:"Conectar LCD",send:"Enviar datos",
+allDelete:"Eliminar todo",emptyDevices:"No hay aparatos guardados.",emptyHistory:"No hay análisis guardados.",saved:"Ajustes guardados.",added:"Aparato añadido.",deleted:"Aparato eliminado.",confirmDelete:"¿Quieres eliminar este elemento?",confirmClear:"¿Quieres eliminar todo el historial?",invalid:"Comprueba los valores introducidos.",overlap:"Este horario coincide con el de otro aparato.",limitOk:"Tu consumo respeta el límite diario.",limitOver:"Tu consumo supera el límite diario.",advice:"Reducción recomendada",hours:"horas al día",dailyUse:"Uso diario",remove:"Eliminar",open:"Abrir",total:"Total",guideText:"1. Elige tu país y tu idioma. 2. Configura el precio de la electricidad y el límite diario. 3. Añade tus aparatos con su potencia y horarios. 4. Consulta el panel y la supervisión. 5. Encuentra tus análisis anteriores en el historial.",currency:"Moneda",currencyUnit:"FCFA"
+},
+pt:{
+home:"Início",devices:"Aparelhos",monitor:"Monitoramento",history:"Histórico",guide:"Guia",
+homeTitle:"Painel de controlo",devicesTitle:"Meus aparelhos",monitorTitle:"Monitoramento do consumo",historyTitle:"Histórico de análises",guideTitle:"Guia de utilização",
+country:"País",language:"Idioma da aplicação",count:"Número de aparelhos",power:"Potência total",daily:"Energia diária",cost:"Custo diário",monthly:"Energia mensal",monthCost:"Custo mensal",
+settings:"Definições de consumo",tariff:"Preço por kWh",limit:"Limite diário (kWh)",saveSettings:"Guardar definições",
+share:"Partilhar EcoEnergy",shareText:"Partilhe o link da aplicação.",shareButton:"Partilhar",copy:"Copiar link",
+add:"Adicionar aparelho",preset:"Escolher aparelho",deviceName:"Nome do aparelho",powerLabel:"Potência",unit:"Unidade",schedule:"Horário de utilização",start:"Hora de início",end:"Hora de fim",addButton:"Adicionar aparelho",
+lcd:"Ecrã LCD Arduino",lcdDescription:"Ligue o seu ecrã compatível através de um navegador com suporte Web Serial.",lcdOff:"Ecrã LCD não ligado.",connect:"Ligar LCD",send:"Enviar dados",
+allDelete:"Eliminar tudo",emptyDevices:"Nenhum aparelho guardado.",emptyHistory:"Nenhuma análise guardada.",saved:"Definições guardadas.",added:"Aparelho adicionado.",deleted:"Aparelho eliminado.",confirmDelete:"Deseja realmente eliminar este elemento?",confirmClear:"Deseja eliminar todo o histórico?",invalid:"Verifique os valores introduzidos.",overlap:"Este horário sobrepõe-se ao de outro aparelho.",limitOk:"O consumo está dentro do limite diário.",limitOver:"O consumo ultrapassa o limite diário.",advice:"Redução recomendada",hours:"horas por dia",dailyUse:"Utilização diária",remove:"Eliminar",open:"Abrir",total:"Total",guideText:"1. Escolha o país e o idioma. 2. Defina o preço da eletricidade e o limite diário. 3. Adicione os aparelhos com a potência e os horários. 4. Consulte o painel e o monitoramento. 5. Consulte as análises anteriores no histórico.",currency:"Moeda",currencyUnit:"FCFA"
+},
+ar:{
+home:"الرئيسية",devices:"الأجهزة",monitor:"المراقبة",history:"السجل",guide:"الدليل",
+homeTitle:"لوحة التحكم",devicesTitle:"أجهزتي",monitorTitle:"مراقبة استهلاك الطاقة",historyTitle:"سجل التحليلات",guideTitle:"دليل الاستخدام",
+country:"البلد",language:"لغة التطبيق",count:"عدد الأجهزة",power:"القدرة الإجمالية",daily:"الطاقة اليومية",cost:"التكلفة اليومية",monthly:"الطاقة الشهرية",monthCost:"التكلفة الشهرية",
+settings:"إعدادات الاستهلاك",tariff:"السعر لكل كيلوواط ساعة",limit:"الحد اليومي (كيلوواط ساعة)",saveSettings:"حفظ الإعدادات",
+share:"مشاركة إيكو إنرجي",shareText:"شارك رابط التطبيق مع الآخرين.",shareButton:"مشاركة",copy:"نسخ الرابط",
+add:"إضافة جهاز",preset:"اختر جهازاً",deviceName:"اسم الجهاز",powerLabel:"القدرة",unit:"الوحدة",schedule:"جدول الاستخدام",start:"وقت البداية",end:"وقت النهاية",addButton:"إضافة الجهاز",
+lcd:"شاشة أردوينو LCD",lcdDescription:"قم بتوصيل الشاشة المتوافقة باستخدام متصفح يدعم Web Serial.",lcdOff:"شاشة LCD غير متصلة.",connect:"توصيل LCD",send:"إرسال البيانات",
+allDelete:"حذف الكل",emptyDevices:"لا توجد أجهزة محفوظة.",emptyHistory:"لا توجد تحليلات محفوظة.",saved:"تم حفظ الإعدادات.",added:"تمت إضافة الجهاز.",deleted:"تم حذف الجهاز.",confirmDelete:"هل تريد حذف هذا العنصر؟",confirmClear:"هل تريد حذف السجل بالكامل؟",invalid:"يرجى التحقق من القيم المدخلة.",overlap:"يتداخل هذا الوقت مع جدول جهاز آخر.",limitOk:"استهلاكك ضمن الحد اليومي.",limitOver:"استهلاكك يتجاوز الحد اليومي.",advice:"التخفيض المقترح",hours:"ساعات يومياً",dailyUse:"الاستخدام اليومي",remove:"حذف",open:"فتح",total:"الإجمالي",guideText:"1. اختر بلدك ولغتك. 2. حدد سعر الكهرباء والحد اليومي. 3. أضف الأجهزة مع قدرتها ومواعيد استخدامها. 4. راجع لوحة التحكم والمراقبة. 5. اعثر على تحليلاتك السابقة في السجل.",currency:"العملة",currencyUnit:"فرنك CFA"
+},
+sw:{
+home:"Mwanzo",devices:"Vifaa",monitor:"Ufuatiliaji",history:"Historia",guide:"Mwongozo",
+homeTitle:"Dashibodi",devicesTitle:"Vifaa vyangu",monitorTitle:"Ufuatiliaji wa matumizi ya nishati",historyTitle:"Historia ya uchambuzi",guideTitle:"Mwongozo wa matumizi",
+country:"Nchi",language:"Lugha ya programu",count:"Idadi ya vifaa",power:"Nguvu jumla",daily:"Nishati kwa siku",cost:"Gharama kwa siku",monthly:"Nishati kwa mwezi",monthCost:"Gharama kwa mwezi",
+settings:"Mipangilio ya matumizi",tariff:"Bei kwa kWh",limit:"Kikomo cha kila siku (kWh)",saveSettings:"Hifadhi mipangilio",
+share:"Shiriki EcoEnergy",shareText:"Shiriki kiungo cha programu.",shareButton:"Shiriki",copy:"Nakili kiungo",
+add:"Ongeza kifaa",preset:"Chagua kifaa",deviceName:"Jina la kifaa",powerLabel:"Nguvu",unit:"Kipimo",schedule:"Ratiba ya matumizi",start:"Muda wa kuanza",end:"Muda wa kumaliza",addButton:"Ongeza kifaa",
+lcd:"Skrini ya Arduino LCD",lcdDescription:"Unganisha skrini inayooana kupitia kivinjari kinachotumia Web Serial.",lcdOff:"Skrini ya LCD haijaunganishwa.",connect:"Unganisha LCD",send:"Tuma data",
+allDelete:"Futa yote",emptyDevices:"Hakuna vifaa vilivyohifadhiwa.",emptyHistory:"Hakuna uchambuzi uliohifadhiwa.",saved:"Mipangilio imehifadhiwa.",added:"Kifaa kimeongezwa.",deleted:"Kifaa kimefutwa.",confirmDelete:"Unataka kufuta kipengee hiki?",confirmClear:"Unataka kufuta historia yote?",invalid:"Tafadhali kagua thamani ulizoingiza.",overlap:"Ratiba hii inaingiliana na ratiba ya kifaa kingine.",limitOk:"Matumizi yako yako ndani ya kikomo cha kila siku.",limitOver:"Matumizi yako yamezidi kikomo cha kila siku.",advice:"Upunguzaji unaopendekezwa",hours:"saa kwa siku",dailyUse:"Matumizi ya kila siku",remove:"Futa",open:"Fungua",total:"Jumla",guideText:"1. Chagua nchi na lugha yako. 2. Weka bei ya umeme na kikomo cha kila siku. 3. Ongeza vifaa pamoja na nguvu na ratiba zake. 4. Angalia dashibodi na ufuatiliaji. 5. Pata uchambuzi wa zamani kwenye historia.",currency:"Sarafu",currencyUnit:"FCFA"
 }
- 
-let lang="fr",page="home",slots=[],port=null,status="";
-let state={devices:[],logs:[],rates:{},country:"Togo",limit:5};
+};
+
+const countries={
+"Togo":["XOF","fr"],"Bénin":["XOF","fr"],"Burkina Faso":["XOF","fr"],"Côte d’Ivoire":["XOF","fr"],"Guinée-Bissau":["XOF","pt"],"Mali":["XOF","fr"],"Niger":["XOF","fr"],"Sénégal":["XOF","fr"],
+"Cameroun":["XAF","fr"],"République centrafricaine":["XAF","fr"],"Tchad":["XAF","fr"],"République du Congo":["XAF","fr"],"Gabon":["XAF","fr"],"Guinée équatoriale":["XAF","es"],
+"Ghana":["GHS","en"],"Nigeria":["NGN","en"],"Gambie":["GMD","en"],"Liberia":["LRD","en"],"Sierra Leone":["SLE","en"],"Kenya":["KES","sw"],"Tanzanie":["TZS","sw"],"Ouganda":["UGX","en"],"Rwanda":["RWF","en"],"Afrique du Sud":["ZAR","en"],"Angola":["AOA","pt"],"Mozambique":["MZN","pt"],"Cap-Vert":["CVE","pt"],"Guinée":["GNF","fr"],"Maroc":["MAD","ar"],"Algérie":["DZD","ar"],"Tunisie":["TND","ar"],"Égypte":["EGP","ar"],"Comores":["KMF","fr"],"Madagascar":["MGA","fr"],"Maurice":["MUR","en"],"Seychelles":["SCR","en"],"Éthiopie":["ETB","en"],"Somalie":["SOS","sw"],"Soudan":["SDG","ar"],"Zambie":["ZMW","en"],"Zimbabwe":["USD","en"],"Namibie":["NAD","en"],"Botswana":["BWP","en"],"Lesotho":["LSL","en"],"Eswatini":["SZL","en"]
+};
+const currencyNames={XOF:"FCFA",XAF:"FCFA",GHS:"GHS",NGN:"NGN",GMD:"GMD",LRD:"LRD",SLE:"SLE",KES:"KES",TZS:"TZS",UGX:"UGX",RWF:"RWF",ZAR:"ZAR",AOA:"AOA",MZN:"MZN",CVE:"CVE",GNF:"GNF",MAD:"MAD",DZD:"DZD",TND:"TND",EGP:"EGP",KMF:"KMF",MGA:"MGA",MUR:"MUR",SCR:"SCR",ETB:"ETB",SOS:"SOS",SDG:"SDG",ZMW:"ZMW",USD:"USD",NAD:"NAD",BWP:"BWP",LSL:"LSL",SZL:"SZL"};
+const languageNames={fr:"Français",en:"English",es:"Español",pt:"Português",ar:"العربية",sw:"Kiswahili"};
+const presets=[
+["Ventilateur",300],["Télévision",120],["Lampe",60],["Fer à repasser",1000],["Climatiseur",1500],["Ordinateur",200],["Réfrigérateur",150],["Autre",75]
+];
+const defaultRates={XOF:125,XAF:80};
+let state={country:"Togo",language:"fr",tariff:125,limit:5,devices:[],history:[]};
 try{
- const s=JSON.parse(localStorage.getItem("ecoV4")||"null");
- if(s&&typeof s==="object")state={...state,...s};
- const savedLanguage = localStorage.getItem("ecoLang");
-lang = savedLanguage || "fr";
+ const old=JSON.parse(localStorage.getItem("ecoV4")||"null");
+ if(old&&typeof old==="object")state={...state,...old};
 }catch(e){}
-function n(v){const x=Number(v);return Number.isFinite(x)&&x>=0?x:0}
-if(!Array.isArray(state.devices))state.devices=[];
-if(!Array.isArray(state.logs))state.logs=[];
-state.devices=state.devices.filter(d=>d&&typeof d==="object");
-if(!state.rates||typeof state.rates!=="object")state.rates={};
-if(!Object.prototype.hasOwnProperty.call(countries,state.country))state.country="Togo";
-state.limit=n(state.limit);
-function save(){
- try{
-  localStorage.setItem("ecoV4",JSON.stringify(state));
-  localStorage.setItem("ecoLang",lang);
- }catch(e){$("msg").textContent="Enregistrement local indisponible."}
-}
-function el(tag,text,parent){
- const x=document.createElement(tag);
- if(text!==undefined)x.textContent=String(text);
- if(parent)parent.appendChild(x);
- return x;
-}
-function button(text,action,parent){
- const b=el("button",text,parent);
- b.onclick=action;
- return b;
-}
-function fmt(v){return n(v).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:2})}
-function rate(){
- const r=state.rates[state.country];
- return r===undefined?countries[state.country][1]:n(r);
-}
-function totals(ds){
- let w=0,k=0,c={};
- if(!Array.isArray(ds))ds=[];
- ds.forEach(d=>{
-  if(!d||typeof d!=="object")return;
-  const p=n(d.w),h=n(d.h),e=p*h/1000;
-  const cur=d.currency||countries[state.country][0];
-  w+=p;k+=e;c[cur]=(c[cur]||0)+e*n(d.r);
- });
- return {w,k,c};
-}
-function money(c,m){
- const a=Object.entries(c);
- return a.length?a.map(([cur,v])=>fmt(v*m)+" "+cur).join(" + "):
- "0 "+countries[state.country][0];
-}
-function go(id){
- page=id;
- document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===id));
+function t(key){return (dictionaries[state.language]||dictionaries.fr)[key]||dictionaries.fr[key]||key}
+function money(value){const currency=countries[state.country]?.[0]||"XOF";return Number(value||0).toLocaleString("fr-FR",{maximumFractionDigits:2})+" "+(currencyNames[currency]||currency)}
+function save(){try{localStorage.setItem("ecoV4",JSON.stringify(state));localStorage.setItem("ecoLang",state.language)}catch(e){}}
+function setText(id,value){if($(id))$(id).textContent=value}
+function updateLanguage(){
+ const d=dictionaries[state.language]||dictionaries.fr;
+ const ids={navHome:"home",navDevices:"devices",navMonitor:"monitor",navHistory:"history",navGuide:"guide",homeTitle:"homeTitle",devicesTitle:"devicesTitle",monitorTitle:"monitorTitle",historyTitle:"historyTitle",guideTitle:"guideTitle",countryLabel:"country",languageLabel:"language",statCountLabel:"count",statPowerLabel:"power",statDailyLabel:"daily",statCostLabel:"cost",statMonthlyLabel:"monthly",statMonthCostLabel:"monthCost",settingsTitle:"settings",tariffLabel:"tariff",limitLabel:"limit",saveSettings:"saveSettings",shareTitle:"share",shareText:"shareText",shareButton:"shareButton",copyButton:"copy",devicesTitle:"devices",addTitle:"add",presetLabel:"preset",deviceNameLabel:"deviceName",powerLabel:"powerLabel",unitLabel:"unit",scheduleTitle:"schedule",startLabel:"start",endLabel:"end",addDevice:"addButton",lcdTitle:"lcd",lcdDescription:"lcdDescription",connectLCD:"connect",sendLCD:"send",clearHistory:"allDelete"};
+ Object.entries(ids).forEach(([id,key])=>setText(id,d[key]||key));
+ $("language").value=state.language;
+ document.documentElement.lang=state.language;
+ document.documentElement.dir=state.language==="ar"?"rtl":"ltr";
  render();
 }
-function stat(label,value){
- const c=el("div",undefined,$("stats"));c.className="card";
- el("span",label,c);el("strong",value,c);
+function updateCountryOptions(){
+ $("country").innerHTML="";
+ Object.keys(countries).sort((a,b)=>a.localeCompare(b,"fr")).forEach(name=>{
+  const o=document.createElement("option");o.value=name;o.textContent=name;$("country").appendChild(o);
+ });
+ $("country").value=countries[state.country]?state.country:"Togo";
 }
-function deviceLine(d,parent){
- const row=el("div",undefined,parent);row.className="item";
- el("strong",d.name||"Appareil",row);
- el("p",fmt(d.w)+" W · "+fmt(d.h)+" h · "+fmt(n(d.w)*n(d.h)/1000)+" kWh/j",row);
- return row;
+function updateLanguageOptions(){
+ const defaultLang=countries[state.country][1];
+ const choices=[defaultLang,...Object.keys(dictionaries).filter(k=>k!==defaultLang)];
+ $("language").innerHTML="";
+ [...new Set(choices)].forEach(code=>{
+  const o=document.createElement("option");o.value=code;o.textContent=languageNames[code];$("language").appendChild(o);
+ });
+ if(!choices.includes(state.language))state.language=defaultLang;
+ $("language").value=state.language;
+}
+function fillPresets(){
+ $("preset").innerHTML="";
+ presets.forEach(([name,power])=>{
+  const o=document.createElement("option");o.value=name;o.textContent=name;$("preset").appendChild(o);
+ });
+ $("preset").value="Ventilateur";
+ $("power").value=300;
+ $("deviceName").value="Ventilateur";
+}
+function go(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+$("preset").addEventListener("change",()=>{
+ const item=presets.find(p=>p[0]===$("preset").value);
+ if(item){$("power").value=item[1];$("deviceName").value=item[0]}
+});
+function deviceHours(d){
+ const start=d.start||"08:00",end=d.end||"10:00";
+ const a=start.split(":").map(Number),b=end.split(":").map(Number);
+ let h=(b[0]*60+b[1])-(a[0]*60+a[1]);
+ if(h<0)h+=1440;
+ return h/60;
+}
+function deviceWatts(d){
+ let p=Number(d.power)||0;
+ if(d.unit==="kW")p*=1000;
+ if(d.unit==="MW")p*=1000000;
+ return p;
+}
+function totals(){
+ const power=state.devices.reduce((s,d)=>s+deviceWatts(d),0);
+ const daily=state.devices.reduce((s,d)=>s+deviceWatts(d)*deviceHours(d)/1000,0);
+ return {power,daily,monthly:daily*30,cost:daily*Number(state.tariff||0),monthCost:daily*30*Number(state.tariff||0)};
 }
 function render(){
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-t]").forEach(x=>x.textContent=t(x.dataset.t));
- $("nav").replaceChildren();
- ["home","devices","monitor","history","guide"].forEach(id=>{
- const b=button(t(id),()=>{
-  if(id==="guide"){
-    $("guide").click();
-  }else{
-    go(id);
-  }
-},$("nav")); 
-  b.classList.toggle("active",id===page);
-  if(id==="monitor"&&totals(state.devices).k>state.limit)b.classList.add("blink");
- });
- const z=totals(state.devices);
- $("stats").replaceChildren();
- stat(t("count"),state.devices.length);
- stat(t("total"),fmt(z.w)+" W");
- stat(t("daily"),fmt(z.k)+" kWh");
- stat(t("monthly"),fmt(z.k*30)+" kWh");
- stat(t("cost"),money(z.c,1));
- stat(t("monthCost"),money(z.c,30));
- $("lcdScreen").textContent=t("monthCost")+"\n"+money(z.c,30);
- $("lcdStatus").textContent=status?t(status):"";
- $("country").value=state.country;
- $("language").value = state.language || $("language").value;
- $("rate").value=rate();
+ const x=totals();
+ setText("statCount",state.devices.length);
+ setText("statPower",x.power.toLocaleString("fr-FR",{maximumFractionDigits:1})+" W");
+ setText("statDaily",x.daily.toFixed(2)+" kWh");
+ setText("statCost",money(x.cost));
+ setText("statMonthly",x.monthly.toFixed(2)+" kWh");
+ setText("statMonthCost",money(x.monthCost));
+ $("tariff").value=state.tariff;
  $("limit").value=state.limit;
- $("homeList").replaceChildren();
- $("deviceList").replaceChildren();
- if(!state.devices.length){
-  el("p",t("empty"),$("homeList"));
-  el("p",t("empty"),$("deviceList"));
- }
+ renderDevices();renderMonitor();renderHistory();renderGuide();
+}
+function renderDevices(){
+ const box=$("deviceList");box.innerHTML="";
+ if(!state.devices.length){box.textContent=t("emptyDevices");return}
  state.devices.forEach((d,i)=>{
-  deviceLine(d,$("homeList"));
-  const row=deviceLine(d,$("deviceList"));
-  button(t("remove"),()=>{
-   state.devices.splice(i,1);save();render();
-  },row);
+  const div=document.createElement("div");div.className="item";
+  const title=document.createElement("strong");title.textContent=d.name;
+  const detail=document.createElement("p");detail.className="muted";
+  detail.textContent=deviceWatts(d)+" W • "+deviceHours(d)+" "+t("hours")+" • "+(d.start||"08:00")+"–"+(d.end||"10:00");
+  const btn=document.createElement("button");btn.className="btn danger";btn.textContent=t("remove");
+  btn.addEventListener("click",()=>{if(confirm(t("confirmDelete"))){state.devices.splice(i,1);save();render()}});
+  div.append(title,detail,btn);box.appendChild(div);
  });
- $("slots").replaceChildren();
- slots.forEach((s,i)=>{
-  const row=el("div",undefined,$("slots"));row.className="item";
-  el("span",s.start+" – "+s.end+" ",row);
-  button(t("remove"),()=>{slots.splice(i,1);render()},row);
- });
- renderMonitor();
- renderHistory();
 }
 function renderMonitor(){
- const box=$("monitorBody");box.replaceChildren();
- const z=totals(state.devices);
- const over=z.k>state.limit;
- el("p",fmt(z.k)+" / "+fmt(state.limit)+" kWh",box);
- const msg=el("h3",over?t("exceeded"):t("normal"),box);
- if(over)msg.className="warning";
- el("h3",t("ranking"),box);
- const sorted=state.devices.slice().sort((a,b)=>n(b.w)*n(b.h)-n(a.w)*n(a.h));
- let remaining=z.k;
- sorted.forEach(d=>{
-  const e=n(d.w)*n(d.h)/1000;
-  const row=deviceLine(d,box);
-  if(over&&remaining>state.limit){
-   const reduction=Math.min(e,remaining-state.limit);
-   el("p",t("advice")+" : "+(d.name||"Appareil")+" — "+
-   fmt(reduction)+" kWh/j à réduire.",row);
-   remaining-=reduction;
-  }
- });
- if(!sorted.length)el("p",t("empty"),box);
+ const box=$("monitorResult");box.innerHTML="";
+ const x=totals(),over=x.daily-Number(state.limit||0);
+ const p=document.createElement("p");
+ p.textContent=t(over>0?"limitOver":"limitOk")+" ("+x.daily.toFixed(2)+" / "+Number(state.limit||0)+" kWh)";
+ p.className="notice "+(over>0?"bad":"good");box.appendChild(p);
+ if(over>0){
+  const heading=document.createElement("h3");heading.textContent=t("advice");box.appendChild(heading);
+  const contributors=state.devices.map(d=>({d,kwh:deviceWatts(d)*deviceHours(d)/1000})).filter(x=>x.kwh>0).sort((a,b)=>b.kwh-a.kwh);
+  contributors.forEach(({d,kwh})=>{
+   const line=document.createElement("p");
+   const reduction=Math.min(kwh,over);
+   line.textContent=d.name+" : "+reduction.toFixed(2)+" kWh";
+   box.appendChild(line);
+  });
+ }
 }
 function renderHistory(){
- const box=$("logs");box.replaceChildren();
- if(!state.logs.length)el("p",t("empty"),box);
- state.logs.forEach((log,i)=>{
-  if(!log||typeof log!=="object")return;
-  const row=el("div",undefined,box);row.className="item";
-  el("strong",String(log.date||t("report")),row);
-  el("p",fmt(totals(log.devices).k)+" kWh/j",row);
-  button(t("open"),()=>openReport(log),row);
-  button(t("remove"),()=>{
-   state.logs.splice(i,1);save();render();
-  },row).className="danger";
+ const box=$("historyList");box.innerHTML="";
+ if(!state.history.length){box.textContent=t("emptyHistory");return}
+ state.history.slice().reverse().forEach((entry,index)=>{
+  const div=document.createElement("div");div.className="item";
+  const date=document.createElement("strong");date.textContent=entry.date||"";
+  const detail=document.createElement("p");detail.textContent=(entry.daily||0).toFixed(2)+" kWh • "+money(entry.cost||0);
+  const btn=document.createElement("button");btn.className="btn secondary";btn.textContent=t("open");
+  btn.addEventListener("click",()=>alert((entry.count||0)+" appareils\n"+(entry.daily||0).toFixed(2)+" kWh\n"+money(entry.cost||0)));
+  div.append(date,detail,btn);box.appendChild(div);
  });
 }
-function openModal(title){
- $("modalTitle").textContent=title;
- $("modalBody").replaceChildren();
- $("modal").showModal();
+function renderGuide(){setText("guideContent",t("guideText"))}
+function saveHistory(){
+ const x=totals();
+ state.history.push({date:new Date().toLocaleString(),count:state.devices.length,daily:x.daily,cost:x.cost});
+ if(state.history.length>100)state.history.shift();
 }
-function openReport(log){
- openModal(t("report")+" — "+String(log.date||""));
- const body=$("modalBody");
- const z=totals(log.devices);
- el("p",t("daily")+" : "+fmt(z.k)+" kWh",body);
- el("p",t("monthCost")+" : "+money(z.c,30),body);
- el("p",t("limit")+" : "+fmt(log.limit),body);
- if(Array.isArray(log.devices))log.devices.forEach(d=>{
-  if(d&&typeof d==="object")deviceLine(d,body);
- });
+function addDevice(){
+ const name=$("deviceName").value.trim(),power=Number($("power").value);
+ const start=$("start").value,end=$("end").value;
+ if(!name||!Number.isFinite(power)||power<=0||!start||!end||start===end){alert(t("invalid"));return}
+ const device={name,power,unit:$("unit").value,start,end};
+ state.devices.push(device);saveHistory();save();render();alert(t("added"));
 }
-function duration(a,b){
- const cv=s=>{const p=s.split(":").map(Number);return p[0]*60+p[1]};
- return ((cv(b)-cv(a)+1440)%1440)/60;
+function renderQR(){
+ const area=$("qrArea");area.innerHTML="";
+ const url=location.href;
+ const img=document.createElement("img");img.alt="QR code ÉcoÉnergie";img.width=150;img.height=150;
+ img.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(url);
+ area.appendChild(img);
 }
-function settings(){
- const r=Number($("rate").value),l=Number($("limit").value);
- if($("rate").value===""||$("limit").value===""||
- !Number.isFinite(r)||r<0||!Number.isFinite(l)||l<0){
-  $("msg").textContent=t("invalid");return false;
+
+$("country").addEventListener("change",()=>{
+ state.country=$("country").value;
+ const currency=countries[state.country][0];
+ state.tariff=defaultRates[currency]||0;
+ updateLanguageOptions();
+ save();updateLanguage();
+});
+$("language").addEventListener("change",()=>{
+ state.language=$("language").value;save();updateLanguage();
+});
+$("saveSettings").addEventListener("click",()=>{
+ const tariff=Number($("tariff").value),limit=Number($("limit").value);
+ if(!Number.isFinite(tariff)||tariff<0||!Number.isFinite(limit)||limit<=0){alert(t("invalid"));return}
+ state.tariff=tariff;state.limit=limit;save();render();alert(t("saved"));
+});
+$("addDevice").addEventListener("click",addDevice);
+$("clearHistory").addEventListener("click",()=>{
+ if(confirm(t("confirmClear"))){state.history=[];save();renderHistory()}
+});
+$("copyButton").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(location.href);alert("Lien copié !")}
+ catch(e){prompt("Copie ce lien :",location.href)}
+});
+$("shareButton").addEventListener("click",async()=>{
+ if(navigator.share){
+  try{await navigator.share({title:"ÉcoÉnergie",text:"Découvre ÉcoÉnergie !",url:location.href})}catch(e){}
+ }else{
+  try{await navigator.clipboard.writeText(location.href);alert("Lien copié !")}
+  catch(e){prompt("Copie ce lien :",location.href)}
  }
- state.rates[state.country]=r;state.limit=l;save();return true;
-}
-Object.keys(countries).forEach(c=>{
-const o=el("option",countries[c][2]+" "+c+" ("+countries[c][0]+")",$("country"));
-o.value=c;
-}); 
-const presets=[
- ["Télévision","Television"],["Ventilateur","Fan"],
- ["Réfrigérateur","Refrigerator"],["Climatiseur","Air conditioner"],
- ["Lampe","Lamp"],["Ordinateur","Computer"],["Fer à repasser","Iron"]
-];
-function fillPresets(){
- const p=$("preset"),old=p.value;
- p.replaceChildren();
- presets.forEach((a,i)=>{
-  const o=el("option",a[lang==="fr"?0:1],p);o.value=String(i);
- });
- const o=el("option",t("other"),p);o.value="other";
- p.value=old||"0";
-}
-$("preset").onchange=()=>{
- const v=$("preset").value;
- $("name").value=v==="other"?"":presets[Number(v)][lang==="fr"?0:1];
-};
-$("goDevices").onclick=()=>go("devices");
-
-function updateLanguages(changeDefault = false) {
-  const available = countryLanguages[state.country] || ["Français"];
-  const previous = $("language").value;
-
-  $("language").replaceChildren();
-
-  available.forEach(language => {
-    const option = document.createElement("option");
-    option.value = language;
-    option.textContent = language;
-    $("language").appendChild(option);
-  });
-
-  const selected = changeDefault
-    ? available[0]
-    : available.includes(previous)
-      ? previous
-      : available[0];
-
-  $("language").value = selected;
-
-   lang = languageCodes[selected] || "fr";
-
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-  state.language = selected;
-  save();
-}
-$("country").onchange=()=>{
-  state.country=$("country").value;
-
-  $("rate").value=rate();
-
-  updateLanguages(true);
-
-  state.language=$("language").value;
-
-  save();
-  fillPresets();
-  render();
-};
-
-$("language").onchange=()=>{
-  const selected = $("language").value;
-
-  state.language = selected;
- 
-lang = languageCodes[selected] || "fr";
-document.documentElement.lang = lang;
-document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
- 
-  save();
-  fillPresets();
-  render();
-  languePartage();
-};
-$("save").onclick=()=>{
- if(settings()){$("msg").textContent=t("saved");render()}
-};
-$("slot").onclick=()=>{
- const a=$("start").value,b=$("end").value;
- if(!a||!b||a===b){$("msg").textContent=t("invalid");return}
- slots.push({start:a,end:b});
- $("msg").textContent="";render();
-};
-$("add").onclick=()=>{
- const name=$("name").value.trim(),w=Number($("power").value);
- if(!name||!Number.isFinite(w)||w<=0){$("msg").textContent=t("invalid");return}
- if(!slots.length){$("msg").textContent=t("noSlots");return}
- if(!settings())return;
- const h=slots.reduce((sum,s)=>sum+duration(s.start,s.end),0);
- state.devices.push({name:name,w:w,h:h,r:rate(),currency:countries[state.country][0]});
- state.logs.unshift({
-  date:new Date().toLocaleString(lang==="fr"?"fr-FR":"en-US"),
-  devices:JSON.parse(JSON.stringify(state.devices)),
-  limit:state.limit
- });
- slots=[];$("name").value="";$("power").value="";
- save();go("home");
-};
-$("guide").onclick=()=>{
- openModal(t("guide"));
- const list=el("ol",undefined,$("modalBody"));
- t("steps").forEach(s=>el("li",s,list));
-};
-$("close").onclick=()=>$("modal").close();
-$("connect").onclick=async()=>{
- if(!("serial" in navigator)){status="unsupported";render();return}
+});
+let lcdPort=null,lcdWriter=null;
+$("connectLCD").addEventListener("click",async()=>{
+ if(!("serial" in navigator)){alert("Web Serial n'est pas disponible dans ce navigateur. Essaie Chrome ou Edge sur ordinateur.");return}
  try{
-  port=await navigator.serial.requestPort();
-  await port.open({baudRate:9600});
-  status="connected";
- }catch(e){status="failed"}
- render();
-};
-$("send").onclick=async()=>{
- let writer=null;
+  lcdPort=await navigator.serial.requestPort();
+  await lcdPort.open({baudRate:9600});
+  lcdWriter=lcdPort.writable.getWriter();
+  $("lcdStatus").textContent="LCD connecté.";
+ }catch(e){$("lcdStatus").textContent="Connexion impossible : "+e.message}
+});
+$("sendLCD").addEventListener("click",async()=>{
+ if(!lcdWriter){$("lcdStatus").textContent="Connecte d'abord le LCD.";return}
  try{
-  if(!port||!port.writable)throw new Error("No port");
-  writer=port.writable.getWriter();
-  await writer.write(new TextEncoder().encode($("lcdScreen").textContent+"\n"));
-  status="sent";
- }catch(e){status="failed"}
- finally{if(writer)writer.releaseLock()}
- render();
-};
-$("country").value = state.country;
-updateLanguages(false);
-
-const savedChoice = state.language;
-if (savedChoice && countryLanguages[state.country].includes(savedChoice)) {
-  $("language").value = savedChoice;
-  lang = languageCodes[savedChoice] || "fr";
-} else {
-  lang = languageCodes[$("language").value] || "fr";
-  state.language = $("language").value;
+  const x=totals();
+  const message="Energie:"+x.daily.toFixed(2)+" kWh\nCout:"+x.monthCost.toFixed(0)+"\n";
+  await lcdWriter.write(new TextEncoder().encode(message));
+  $("lcdStatus").textContent="Données envoyées.";
+ }catch(e){$("lcdStatus").textContent="Erreur d'envoi : "+e.message}
+});
+function startApp(){
+ updateCountryOptions();
+ if(!countries[state.country])state.country="Togo";
+ if(!dictionaries[state.language])state.language=countries[state.country][1];
+ updateLanguageOptions();
+ $("country").value=state.country;
+ $("language").value=state.language;
+ fillPresets();
+ updateLanguage();
+ go("home");
+ renderQR();
+ save();
+ if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+ }
 }
-
-document.documentElement.lang = lang;
-document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-save();
-fillPresets();
-render();
-fillPresets();
-$("preset").value="0";
-$("preset").dispatchEvent(new Event("change"));
-go("home");
-// QR code et partage de l'application
-const zonePartage = document.createElement("div");
-zonePartage.className = "panel";
-zonePartage.style.textAlign = "center";
-
-const titrePartage = document.createElement("h3");
-zonePartage.appendChild(titrePartage);
-
-const lienSite = "https://ecoenergieteam.github.io/EcoEnergie/";
-
-const qr = document.createElement("img");
-qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" +
-    encodeURIComponent(lienSite);
-qr.alt = "QR code ÉcoÉnergie";
-qr.width = 180;
-qr.height = 180;
-zonePartage.appendChild(qr);
-
-const lien = document.createElement("a");
-lien.href = lienSite;
-lien.textContent = lienSite;
-lien.style.display = "block";
-lien.style.margin = "12px 0";
-lien.style.overflowWrap = "anywhere";
-zonePartage.appendChild(lien);
-
-const partager = document.createElement("button");
-zonePartage.appendChild(partager);
-
-function languePartage() {
-    const anglais = document.documentElement.lang === "en";
-    titrePartage.textContent = anglais
-        ? "Scan the QR code"
-        : "Scanner le QR code";
-    partager.textContent = anglais
-        ? "Share the app"
-        : "Partager l’application";
-}
-
-partager.onclick = async () => {
-    if (navigator.share) {
-        try {
-            await navigator.share({
-                title: "ÉcoÉnergie",
-                url: lienSite
-            });
-        } catch (e) {
-            if (e.name !== "AbortError") {
-                prompt("Lien ÉcoÉnergie", lienSite);
-            }
-        }
-    } else {
-        prompt(
-            document.documentElement.lang === "en"
-                ? "Copy the link"
-                : "Copie le lien",
-            lienSite
-        );
-    }
-};
-
-document.getElementById("home").appendChild(zonePartage);
-languePartage();
- if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js")
-            .then(function () {
-                console.log("ÉcoÉnergie est prêt à être installé.");
-            })
-            .catch(function (error) {
-                console.error("Erreur du service worker :", error);
-            });
-    });
-}
+startApp();
 </script>
 </body>
-</html>
+</html> 
