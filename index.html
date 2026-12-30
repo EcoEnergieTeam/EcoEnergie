@@ -38,7 +38,7 @@ input,select{width:100%;padding:11px;border:1px solid #cbd8cd;border-radius:9px;
 .muted{color:var(--muted);font-size:13px}
 .notice{padding:12px;border-radius:10px;background:#fff4d8;margin:10px 0}
 .good{background:#e4f4e7}.bad{background:#fbe8e8}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}footer a{color:var(--green);font-weight:bold}
 dialog{border:0;border-radius:14px;max-width:500px;width:90%;padding:20px}
 dialog::backdrop{background:#0008}
 #lcdStatus{font-size:13px;color:var(--muted)}
@@ -93,8 +93,6 @@ dialog::backdrop{background:#0008}
 
   <section class="page" id="devices">
     <h2 id="devicesTitle">Mes appareils</h2>
-    <section class="page" id="devices">
-  <h2 id="devicesTitle">Mes appareils</h2>
 
   <div class="card">
     <h3 id="settingsTitle">Paramètres de consommation</h3>
@@ -149,7 +147,7 @@ dialog::backdrop{background:#0008}
     </div>
   </section>
 </main>
-<footer>ÉcoÉnergie — Les apprentis inventeurs</footer>
+<footer>ÉcoÉnergie — Les apprentis inventeurs<br><a id="appLink" href="./" target="_blank" rel="noopener">Ouvrir ÉcoÉnergie</a></footer>
 <script>
 
  const $=id=>document.getElementById(id);
@@ -323,6 +321,37 @@ function renderDevices(){
   div.append(title,detail,btn);box.appendChild(div);
  });
 }
+let alarmAlreadyShown=false;
+function playLimitAlarm(){
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  const ctx=new AudioContextClass();
+  [0,220,440].forEach((delay)=>{
+   const oscillator=ctx.createOscillator(),gain=ctx.createGain();
+   oscillator.type="sine";oscillator.frequency.value=880;
+   gain.gain.setValueAtTime(0.0001,ctx.currentTime+delay/1000);
+   gain.gain.exponentialRampToValueAtTime(0.18,ctx.currentTime+delay/1000+0.02);
+   gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+delay/1000+0.18);
+   oscillator.connect(gain);gain.connect(ctx.destination);
+   oscillator.start(ctx.currentTime+delay/1000);oscillator.stop(ctx.currentTime+delay/1000+0.2);
+  });
+  setTimeout(()=>ctx.close().catch(()=>{}),900);
+ }catch(e){}
+}
+async function checkLimitAlerts(){
+ const exceeded=totals().daily>Number(state.limit||0);
+ if(!exceeded){alarmAlreadyShown=false;return}
+ if(!alarmAlreadyShown){
+  alarmAlreadyShown=true;playLimitAlarm();
+  if("Notification" in window){
+   try{
+    if(Notification.permission==="default")await Notification.requestPermission();
+    if(Notification.permission==="granted")new Notification("ÉcoÉnergie : limite dépassée",{body:"Ta consommation quotidienne dépasse la limite définie."});
+   }catch(e){}
+  }
+ }
+}
 function renderMonitor(){
  const box=$("monitorResult");box.innerHTML="";
  const x=totals(),over=x.daily-Number(state.limit||0);
@@ -343,13 +372,17 @@ function renderMonitor(){
 function renderHistory(){
  const box=$("historyList");box.innerHTML="";
  if(!state.history.length){box.textContent=t("emptyHistory");return}
- state.history.slice().reverse().forEach((entry,index)=>{
+ state.history.slice().reverse().forEach((entry,reverseIndex)=>{
+  const index=state.history.length-1-reverseIndex;
   const div=document.createElement("div");div.className="item";
   const date=document.createElement("strong");date.textContent=entry.date||"";
-  const detail=document.createElement("p");detail.textContent=(entry.daily||0).toFixed(2)+" kWh • "+money(entry.cost||0);
+  const detail=document.createElement("p");detail.textContent=Number(entry.daily||0).toFixed(2)+" kWh • "+money(entry.cost||0);
+  const actions=document.createElement("div");actions.className="actions";
   const btn=document.createElement("button");btn.className="btn secondary";btn.textContent=t("open");
-  btn.addEventListener("click",()=>alert((entry.count||0)+" appareils\n"+(entry.daily||0).toFixed(2)+" kWh\n"+money(entry.cost||0)));
-  div.append(date,detail,btn);box.appendChild(div);
+  btn.addEventListener("click",()=>alert((entry.count||0)+" appareils\n"+Number(entry.daily||0).toFixed(2)+" kWh\n"+money(entry.cost||0)));
+  const remove=document.createElement("button");remove.className="btn danger";remove.textContent=t("remove");
+  remove.addEventListener("click",()=>{if(confirm(t("confirmDelete"))){state.history.splice(index,1);save();renderHistory()}});
+  actions.append(btn,remove);div.append(date,detail,actions);box.appendChild(div);
  });
 }
 function renderGuide(){setText("guideContent",t("guideText"))}
@@ -363,7 +396,7 @@ function addDevice(){
  const start=$("start").value,end=$("end").value;
  if(!name||!Number.isFinite(power)||power<=0||!start||!end||start===end){alert(t("invalid"));return}
  const device={name,power,unit:$("unit").value,start,end};
- state.devices.push(device);saveHistory();save();render();alert(t("added"));
+ state.devices.push(device);saveHistory();save();render();go("home");checkLimitAlerts();alert(t("added"));
 }
 function renderQR(){
  const area=$("qrArea");area.innerHTML="";
@@ -386,7 +419,7 @@ $("language").addEventListener("change",()=>{
 $("saveSettings").addEventListener("click",()=>{
  const tariff=Number($("tariff").value),limit=Number($("limit").value);
  if(!Number.isFinite(tariff)||tariff<0||!Number.isFinite(limit)||limit<=0){alert(t("invalid"));return}
- state.tariff=tariff;state.limit=limit;save();render();alert(t("saved"));
+ state.tariff=tariff;state.limit=limit;save();render();checkLimitAlerts();alert(t("saved"));
 });
 $("addDevice").addEventListener("click",addDevice);
 $("clearHistory").addEventListener("click",()=>{
