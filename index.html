@@ -359,11 +359,22 @@ function saveHistory(){
  if(state.history.length>100)state.history.shift();
 }
 function addDevice(){
- const name=$("deviceName").value.trim(),power=Number($("power").value);
- const start=$("start").value,end=$("end").value;
- if(!name||!Number.isFinite(power)||power<=0||!start||!end||start===end){alert(t("invalid"));return}
- const device={name,power,unit:$("unit").value,start,end};
- state.devices.push(device);saveHistory();save();render();alert(t("added"));
+  const name=$("deviceName").value.trim(),power=Number($("power").value);
+  const start=$("start").value,end=$("end").value;
+
+  if(!name||!Number.isFinite(power)||power<=0||!start||!end||start===end){
+    alert(t("invalid"));
+    return;
+  }
+
+  const device={name,power,unit:$("unit").value,start,end};
+
+  state.devices.push(device);
+  saveHistory();
+  save();
+  render();
+  go("home");
+  alert(t("added"));
 }
 function renderQR(){
  const area=$("qrArea");area.innerHTML="";
