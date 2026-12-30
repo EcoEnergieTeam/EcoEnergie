@@ -124,6 +124,65 @@ dialog::backdrop{background:#0008}
     <div id="deviceList"></div>
   </section>
 
+  <section class="page" id="devices">
+    <h2 id="devicesTitle">Mes appareils</h2>
+
+    <div class="card">
+      <h3 id="settingsTitle">Paramètres de consommation</h3>
+      <div class="row">
+        <div>
+          <label id="tariffLabel" for="tariff">Tarif par kWh</label>
+          <input id="tariff" type="number" min="0" step="any">
+        </div>
+        <div>
+          <label id="limitLabel" for="limit">Limite quotidienne (kWh)</label>
+          <input id="limit" type="number" min="0" step="any">
+        </div>
+      </div>
+      <button class="btn" id="saveSettings">Enregistrer les paramètres</button>
+    </div>
+
+    <div class="card">
+      <h3 id="addTitle">Ajouter un appareil</h3>
+      <label id="presetLabel" for="preset">Choisir un appareil</label>
+      <select id="preset"></select>
+
+      <label id="deviceNameLabel" for="deviceName">Nom de l'appareil</label>
+      <input id="deviceName" maxlength="60" placeholder="Ex. Ventilateur du salon">
+
+      <div class="row">
+        <div>
+          <label id="powerLabel" for="power">Puissance</label>
+          <input id="power" type="number" min="0" step="any">
+        </div>
+        <div>
+          <label id="unitLabel" for="unit">Unité</label>
+          <select id="unit">
+            <option value="W">W</option>
+            <option value="kW">kW</option>
+            <option value="MW">MW</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 id="scheduleTitle">Horaires d'utilisation</h3>
+      <div class="row">
+        <div>
+          <label id="startLabel" for="start">Heure de début</label>
+          <input id="start" type="time" value="08:00">
+        </div>
+        <div>
+          <label id="endLabel" for="end">Heure de fin</label>
+          <input id="end" type="time" value="10:00">
+        </div>
+      </div>
+
+      <button class="btn" id="addDevice">Ajouter l'appareil</button>
+    </div>
+
+    <div id="deviceList"></div>
+  </section>
+
   <section class="page" id="monitor">
     <h2 id="monitorTitle">Surveillance de la consommation</h2>
     <div id="monitorResult" class="card"></div>
@@ -361,9 +420,22 @@ function saveHistory(){
 function addDevice(){
  const name=$("deviceName").value.trim(),power=Number($("power").value);
  const start=$("start").value,end=$("end").value;
- if(!name||!Number.isFinite(power)||power<=0||!start||!end||start===end){alert(t("invalid"));return}
+
+ if(!name||!Number.isFinite(power)||power<=0||!start||!end||start===end){
+  alert(t("invalid"));
+  return;
+ }
+
  const device={name,power,unit:$("unit").value,start,end};
- state.devices.push(device);saveHistory();save();render();alert(t("added"));
+
+ state.devices.push(device);
+ saveHistory();
+ save();
+ render();
+
+ go("accueil");
+
+ alert(t("added"));
 }
 function renderQR(){
  const area=$("qrArea");area.innerHTML="";
