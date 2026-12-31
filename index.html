@@ -251,6 +251,27 @@ const extraLanguages={
  tn:{slogan:'BOLoka • SIRELETSA • BABALa',name:"Setswana",home:"Gae",devices:"Didirisiwa",monitor:"Tlhokomelo",history:"Hisitori",guide:"Kaelo",homeTitle:"Boto ya taolo",devicesTitle:"Didirisiwa tsa me",monitorTitle:"Tlhokomelo ya tiriso ya motlakase",historyTitle:"Hisitori ya tshekatsheko",guideTitle:"Kaelo ya tiriso",country:"Naga",language:"Puo ya tiriso",count:"Palo ya didirisiwa",power:"Maatla otlhe",daily:"Maatla ka letsatsi",cost:"Ditshenyegelo ka letsatsi",monthly:"Maatla ka kgwedi",monthCost:"Ditshenyegelo ka kgwedi",settings:"Dipeakanyo tsa tiriso",tariff:"Tlhwatlhwa ka kWh",limit:"Tekanyetso ya letsatsi (kWh)",saveSettings:"Boloka dipeakanyo",add:"Tsenya sedirisiwa",addButton:"Tsenya sedirisiwa",remove:"Tlosa",open:"Bula",close:"Tswala",stopAlarm:"Emisa tlhagiso",allDelete:"Tlosa tsotlhe",emptyDevices:"Ga go na didirisiwa tse di bolokilweng.",emptyHistory:"Ga go na tshekatsheko e e bolokilweng."}
 };
 for(const [code,values] of Object.entries(extraLanguages)) dictionaries[code]={...dictionaries.fr,...values};
+// Traduction complète de la phrase d'accroche sous le logo, pour chaque langue.
+const taglineTranslations={
+ fr:"Suivez et maîtrisez votre consommation électrique",
+ en:"Track and manage your electricity consumption",
+ es:"Sigue y controla tu consumo de electricidad",
+ pt:"Acompanhe e controle o seu consumo de eletricidade",
+ ar:"تابع وتحكّم في استهلاكك للكهرباء",
+ sw:"Fuatilia na udhibiti matumizi yako ya umeme",
+ am:"የኤሌክትሪክ ፍጆታዎን ይከታተሉ እና ይቆጣጠሩ",
+ so:"La soco oo maamul isticmaalka korontadaada",
+ rw:"Kurikirana kandi ucunge ikoreshwa ry'amashanyarazi yawe",
+ mg:"Araho maso sy tantano ny fampiasanao herinaratra",
+ ti:"ኣጠቓቕማ ኤሌክትሪክካ ተኸታተልን ተቆጻጸርን",
+ rn:"Kurikirana kandi ugenzure ikoreshwa ry'umuyagankuba wawe",
+ sg:"Mû na gbïänî nginza tî électricité tî mo",
+ tn:"Sala le go laola tiriso ya gago ya motlakase"
+};
+for(const [code,phrase] of Object.entries(taglineTranslations)){
+ if(dictionaries[code]) dictionaries[code].headerTagline=phrase;
+}
+
 
 const countries={
 "Togo":["XOF","fr"],"Bénin":["XOF","fr"],"Burkina Faso":["XOF","fr"],"Côte d’Ivoire":["XOF","fr"],"Guinée-Bissau":["XOF","pt"],"Mali":["XOF","fr"],"Niger":["XOF","fr"],"Sénégal":["XOF","fr"],
