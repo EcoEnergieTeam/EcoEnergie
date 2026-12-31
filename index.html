@@ -10,9 +10,22 @@
 *{box-sizing:border-box}
 :root{--dark:#174d36;--green:#328052;--light:#e5f2e5;--gold:#d7b45b;--purple:#72539a;--white:#fff;--bg:#f3f7f2;--text:#203329;--muted:#64756a;--red:#b94343}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{background:var(--dark);color:white;padding:22px 16px;text-align:center}
-header h1{margin:0;font-size:27px}
-header p{margin:7px 0 0;font-size:12px;letter-spacing:1px}
+header{position:relative;isolation:isolate;overflow:hidden;min-height:390px;margin:0 0 14px;padding:20px 24px 26px;text-align:center;color:#fff;background:radial-gradient(ellipse at 88% 78%,#27a94e 0%,transparent 34%),linear-gradient(125deg,#075c3c 0%,#00834e 52%,#00643f 100%);border-radius:0 0 34px 34px;box-shadow:0 7px 20px #123d261f}
+header:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(145deg,transparent 54%,#37bb4b55 54.2%,#37bb4b55 57%,transparent 57.2%),radial-gradient(ellipse at 8% 95%,#0b4b31 0%,transparent 45%)}
+header:after{content:"";position:absolute;z-index:-1;left:-4%;right:22%;bottom:-72px;height:150px;border-radius:50% 55% 0 0;background:linear-gradient(12deg,#39a83f 0 48%,#8bd94a 49% 54%,transparent 55%);transform:rotate(-3deg)}
+.statusline{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto 28px;font-weight:700;font-size:clamp(11px,2vw,17px);opacity:.95;letter-spacing:.5px}
+.brandline{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px auto 10px}
+.brandline .sprout{font-size:clamp(48px,7vw,92px);line-height:1;filter:drop-shadow(0 4px 5px #003b2655)}
+header h1{margin:0;font-size:clamp(42px,7vw,82px);font-weight:800;letter-spacing:-2px;text-shadow:0 3px 8px #003b2644}
+header .tagline{margin:14px auto 22px;font-size:clamp(17px,2.5vw,31px);font-weight:400;letter-spacing:0}
+.header-divider{display:flex;align-items:center;justify-content:center;gap:18px;max-width:720px;margin:0 auto 12px;color:#b9ee77;font-size:26px}
+.header-divider:before,.header-divider:after{content:"";height:2px;flex:1;background:#a5e7c3;border-radius:3px}
+header .slogan{margin:0 auto 18px;font-size:clamp(14px,2.5vw,27px);letter-spacing:clamp(2px,1vw,8px);font-weight:500}
+.header-leaves{position:absolute;right:3%;top:25%;font-size:clamp(42px,6vw,75px);transform:rotate(15deg);opacity:.9}
+.header-plant{position:absolute;left:2%;bottom:16px;font-size:clamp(48px,7vw,85px);filter:drop-shadow(0 5px 4px #003b2644)}
+.lang-pill{display:inline-flex;align-items:center;gap:12px;margin-top:8px;padding:12px 22px;border:2px solid #a6e95d;border-radius:50px;background:#006b43cc;color:#fff;font-weight:700;font-size:clamp(15px,2vw,23px);box-shadow:inset 0 2px 5px #ffffff33,0 4px 10px #003b2644;cursor:pointer}
+.lang-pill:hover{background:#16834e}
+@media(max-width:600px){header{min-height:310px;padding:14px 12px 22px;border-radius:0 0 24px 24px}.statusline{margin-bottom:26px}.brandline{gap:8px}.header-plant{left:1%;bottom:8px}.lang-pill{margin-left:35%;padding:9px 15px}.header-leaves{top:28%;right:1%}}
 main{max-width:950px;margin:auto;padding:15px}
 nav{display:flex;gap:7px;overflow-x:auto;padding:10px 0}
 nav button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
@@ -47,9 +60,14 @@ dialog::backdrop{background:#0008}
 </head>
 <body>
 <header>
-  <h1>🌱 ÉcoÉnergie</h1>
-  <p>ÉCONOMISER • PROTÉGER • PRÉSERVER</p>
-  <p>Les apprentis inventeurs</p>
+  <div class="statusline"><span>01:52 ◈</span><span>◷ ▣ ▮▮▮ 4.5G ▰ 10 ⚡</span></div>
+  <div class="brandline"><span class="sprout">🌱</span><h1>ÉcoÉnergie</h1></div>
+  <p class="tagline" id="headerTagline">Suivez et maîtrisez votre consommation électrique</p>
+  <div class="header-divider">🌱</div>
+  <p class="slogan">ÉCONOMISER • PROTÉGER • PRÉSERVER</p>
+  <div class="header-leaves" aria-hidden="true">🌿</div>
+  <div class="header-plant" aria-hidden="true">🪴</div>
+  <button class="lang-pill" id="headerLanguageButton" type="button">◎ English ›</button>
 </header>
 <main>
   <div class="card">
@@ -86,8 +104,9 @@ dialog::backdrop{background:#0008}
     <div class="card">
       <h3 id="shareTitle">Partager ÉcoÉnergie</h3>
       <p id="shareText">Partage le lien de l'application avec ton entourage.</p>
-      <div class="actions"><button class="btn" id="shareButton">Partager</button><button class="btn secondary" id="copyButton">Copier le lien</button></div>
+      <div class="actions"><button class="btn" id="shareButton">Partager</button></div>
       <div id="qrArea"></div>
+      <div class="actions" style="justify-content:center"><button class="btn secondary" id="copyButton">Copier le lien</button></div>
     </div>
   </section>
 
@@ -147,30 +166,31 @@ dialog::backdrop{background:#0008}
     </div>
   </section>
 </main>
-<footer>ÉcoÉnergie — Les apprentis inventeurs<br><a id="appLink" href="./" target="_blank" rel="noopener">Ouvrir ÉcoÉnergie</a></footer>
+<dialog id="historyDialog"><h2 id="historyDialogTitle">Détail de l'analyse</h2><div id="historyDialogBody"></div><div class="actions"><button class="btn secondary" id="closeHistoryDialog">Fermer</button></div></dialog>
+<footer>ÉcoÉnergie — Les apprentis inventeurs<br><a id="appLink" href="https://ecoenergieteam.github.io/EcoEnergie/" target="_blank" rel="noopener">https://ecoenergieteam.github.io/EcoEnergie/</a></footer>
 <script>
 
  const $=id=>document.getElementById(id);
 const dictionaries={
 fr:{
 home:"Accueil",devices:"Appareils",monitor:"Surveillance",history:"Historique",guide:"Guide",
-homeTitle:"Tableau de bord",devicesTitle:"Mes appareils",monitorTitle:"Surveillance de la consommation",historyTitle:"Historique des analyses",guideTitle:"Guide d'utilisation",
+homeTitle:"Tableau de bord",devicesTitle:"Mes appareils",monitorTitle:"Surveillance de la consommation",historyTitle:"Historique des analyses",guideTitle:"Guide d'utilisation",headerTagline:"Suivez et maîtrisez votre consommation électrique",
 country:"Pays",language:"Langue de l'application",count:"Nombre d'appareils",power:"Puissance totale",daily:"Énergie par jour",cost:"Coût par jour",monthly:"Énergie par mois",monthCost:"Coût par mois",
 settings:"Paramètres de consommation",tariff:"Tarif par kWh",limit:"Limite quotidienne (kWh)",saveSettings:"Enregistrer les paramètres",
 share:"Partager ÉcoÉnergie",shareText:"Partage le lien de l'application avec ton entourage.",shareButton:"Partager",copy:"Copier le lien",
 add:"Ajouter un appareil",preset:"Choisir un appareil",deviceName:"Nom de l'appareil",powerLabel:"Puissance",unit:"Unité",schedule:"Horaires d'utilisation",start:"Heure de début",end:"Heure de fin",addButton:"Ajouter l'appareil",
 lcd:"Écran LCD Arduino",lcdDescription:"Connecte ton écran compatible depuis un navigateur prenant en charge Web Serial.",lcdOff:"Écran LCD non connecté.",connect:"Connecter le LCD",send:"Envoyer les données",
-allDelete:"Tout supprimer",emptyDevices:"Aucun appareil enregistré.",emptyHistory:"Aucune analyse enregistrée.",saved:"Paramètres enregistrés.",added:"Appareil ajouté.",deleted:"Appareil supprimé.",confirmDelete:"Veux-tu vraiment supprimer cet élément ?",confirmClear:"Veux-tu vraiment supprimer tout l'historique ?",invalid:"Vérifie les valeurs saisies.",overlap:"Cet horaire chevauche celui d'un autre appareil.",limitOk:"Ta consommation respecte la limite quotidienne.",limitOver:"Ta consommation dépasse la limite quotidienne.",advice:"Réduction conseillée",hours:"heures par jour",dailyUse:"Utilisation quotidienne",remove:"Supprimer",open:"Ouvrir",total:"Total",guideText:"1. Choisis ton pays et ta langue. 2. Règle le tarif de l'électricité et ta limite quotidienne. 3. Ajoute tes appareils avec leur puissance et leurs horaires. 4. Consulte le tableau de bord et la surveillance. 5. Retrouve tes anciennes analyses dans l'historique.",currency:"Monnaie",currencyUnit:"FCFA"
+allDelete:"Tout supprimer",emptyDevices:"Aucun appareil enregistré.",emptyHistory:"Aucune analyse enregistrée.",saved:"Paramètres enregistrés.",added:"Appareil ajouté.",deleted:"Appareil supprimé.",confirmDelete:"Veux-tu vraiment supprimer cet élément ?",confirmClear:"Veux-tu vraiment supprimer tout l'historique ?",invalid:"Vérifie les valeurs saisies.",overlap:"Cet horaire chevauche celui d'un autre appareil.",limitOk:"Ta consommation respecte la limite quotidienne.",limitOver:"Ta consommation dépasse la limite quotidienne.",advice:"Réduction conseillée",hours:"heures par jour",dailyUse:"Utilisation quotidienne",remove:"Supprimer",open:"Ouvrir",total:"Total",guideText:"1. Choisis ton pays et ta langue. 2. Règle le tarif de l'électricité et ta limite quotidienne. 3. Ajoute tes appareils avec leur puissance et leurs horaires. 4. Consulte le tableau de bord et la surveillance. 5. Retrouve tes anciennes analyses dans l'historique.",currency:"Monnaie",currencyUnit:"FCFA",stopAlarm:"Arrêter l’alarme",alarmActive:"Alarme active : limite quotidienne dépassée.",historyDevices:"Appareils de cette analyse",historyPower:"Puissance totale",historyDaily:"Consommation quotidienne",historyCost:"Coût quotidien",historyMonthly:"Consommation mensuelle estimée",historyMonthCost:"Coût mensuel estimé",close:"Fermer"
 },
 en:{
 home:"Home",devices:"Appliances",monitor:"Monitoring",history:"History",guide:"Guide",
-homeTitle:"Dashboard",devicesTitle:"My appliances",monitorTitle:"Energy monitoring",historyTitle:"Analysis history",guideTitle:"User guide",
+homeTitle:"Dashboard",devicesTitle:"My appliances",monitorTitle:"Energy monitoring",historyTitle:"Analysis history",guideTitle:"User guide",headerTagline:"Track and manage your electricity consumption",
 country:"Country",language:"Application language",count:"Number of appliances",power:"Total power",daily:"Energy per day",cost:"Cost per day",monthly:"Energy per month",monthCost:"Cost per month",
 settings:"Energy settings",tariff:"Price per kWh",limit:"Daily limit (kWh)",saveSettings:"Save settings",
 share:"Share EcoEnergy",shareText:"Share the application link with others.",shareButton:"Share",copy:"Copy link",
 add:"Add an appliance",preset:"Choose an appliance",deviceName:"Appliance name",powerLabel:"Power",unit:"Unit",schedule:"Usage schedule",start:"Start time",end:"End time",addButton:"Add appliance",
 lcd:"Arduino LCD screen",lcdDescription:"Connect your compatible screen using a browser that supports Web Serial.",lcdOff:"LCD screen not connected.",connect:"Connect LCD",send:"Send data",
-allDelete:"Delete all",emptyDevices:"No appliances saved.",emptyHistory:"No analysis saved.",saved:"Settings saved.",added:"Appliance added.",deleted:"Appliance deleted.",confirmDelete:"Do you really want to delete this item?",confirmClear:"Do you really want to delete all history?",invalid:"Please check the entered values.",overlap:"This schedule overlaps another appliance's schedule.",limitOk:"Your energy use is within the daily limit.",limitOver:"Your energy use exceeds the daily limit.",advice:"Recommended reduction",hours:"hours per day",dailyUse:"Daily use",remove:"Delete",open:"Open",total:"Total",guideText:"1. Choose your country and language. 2. Set the electricity price and daily limit. 3. Add appliances with their power and schedules. 4. Check the dashboard and monitoring page. 5. Find previous analyses in history.",currency:"Currency",currencyUnit:"FCFA"
+allDelete:"Delete all",emptyDevices:"No appliances saved.",emptyHistory:"No analysis saved.",saved:"Settings saved.",added:"Appliance added.",deleted:"Appliance deleted.",confirmDelete:"Do you really want to delete this item?",confirmClear:"Do you really want to delete all history?",invalid:"Please check the entered values.",overlap:"This schedule overlaps another appliance's schedule.",limitOk:"Your energy use is within the daily limit.",limitOver:"Your energy use exceeds the daily limit.",advice:"Recommended reduction",hours:"hours per day",dailyUse:"Daily use",remove:"Delete",open:"Open",total:"Total",guideText:"1. Choose your country and language. 2. Set the electricity price and daily limit. 3. Add appliances with their power and schedules. 4. Check the dashboard and monitoring page. 5. Find previous analyses in history.",currency:"Currency",currencyUnit:"FCFA",stopAlarm:"Stop alarm",alarmActive:"Alarm active: daily limit exceeded.",historyDevices:"Appliances in this analysis",historyPower:"Total power",historyDaily:"Daily consumption",historyCost:"Daily cost",historyMonthly:"Estimated monthly consumption",historyMonthCost:"Estimated monthly cost",close:"Close"
 },
 es:{
 home:"Inicio",devices:"Aparatos",monitor:"Supervisión",history:"Historial",guide:"Guía",
@@ -217,7 +237,13 @@ allDelete:"Futa yote",emptyDevices:"Hakuna vifaa vilivyohifadhiwa.",emptyHistory
 const countries={
 "Togo":["XOF","fr"],"Bénin":["XOF","fr"],"Burkina Faso":["XOF","fr"],"Côte d’Ivoire":["XOF","fr"],"Guinée-Bissau":["XOF","pt"],"Mali":["XOF","fr"],"Niger":["XOF","fr"],"Sénégal":["XOF","fr"],
 "Cameroun":["XAF","fr"],"République centrafricaine":["XAF","fr"],"Tchad":["XAF","fr"],"République du Congo":["XAF","fr"],"Gabon":["XAF","fr"],"Guinée équatoriale":["XAF","es"],
-"Ghana":["GHS","en"],"Nigeria":["NGN","en"],"Gambie":["GMD","en"],"Liberia":["LRD","en"],"Sierra Leone":["SLE","en"],"Kenya":["KES","sw"],"Tanzanie":["TZS","sw"],"Ouganda":["UGX","en"],"Rwanda":["RWF","en"],"Afrique du Sud":["ZAR","en"],"Angola":["AOA","pt"],"Mozambique":["MZN","pt"],"Cap-Vert":["CVE","pt"],"Guinée":["GNF","fr"],"Maroc":["MAD","ar"],"Algérie":["DZD","ar"],"Tunisie":["TND","ar"],"Égypte":["EGP","ar"],"Comores":["KMF","fr"],"Madagascar":["MGA","fr"],"Maurice":["MUR","en"],"Seychelles":["SCR","en"],"Éthiopie":["ETB","en"],"Somalie":["SOS","sw"],"Soudan":["SDG","ar"],"Zambie":["ZMW","en"],"Zimbabwe":["USD","en"],"Namibie":["NAD","en"],"Botswana":["BWP","en"],"Lesotho":["LSL","en"],"Eswatini":["SZL","en"]
+"Ghana":["GHS","en"],"Nigeria":["NGN","en"],"Gambie":["GMD","en"],"Liberia":["LRD","en"],"Sierra Leone":["SLE","en"],"Kenya":["KES","sw"],"Tanzanie":["TZS","sw"],"Ouganda":["UGX","en"],"Rwanda":["RWF","en"],"Afrique du Sud":["ZAR","en"],"Angola":["AOA","pt"],"Mozambique":["MZN","pt"],"Cap-Vert":["CVE","pt"],"Guinée":["GNF","fr"],"Maroc":["MAD","ar"],"Algérie":["DZD","ar"],"Tunisie":["TND","ar"],"Égypte":["EGP","ar"],"Comores":["KMF","fr"],"Madagascar":["MGA","fr"],"Maurice":["MUR","en"],"Seychelles":["SCR","en"],"Éthiopie":["ETB","en"],"Somalie":["SOS","ar"],"Soudan":["SDG","ar"],"Zambie":["ZMW","en"],"Zimbabwe":["USD","en"],"Namibie":["NAD","en"],"Botswana":["BWP","en"],"Lesotho":["LSL","en"],"Eswatini":["SZL","en"]
+};
+// Langues officielles disponibles dans l'application pour chaque pays.
+const officialLanguages={
+"Togo":["fr"],"Bénin":["fr"],"Burkina Faso":["fr"],"Côte d’Ivoire":["fr"],"Guinée-Bissau":["pt"],"Mali":["fr"],"Niger":["fr"],"Sénégal":["fr"],
+"Cameroun":["fr","en"],"République centrafricaine":["fr"],"Tchad":["fr","ar"],"République du Congo":["fr"],"Gabon":["fr"],"Guinée équatoriale":["es","fr","pt"],
+"Ghana":["en"],"Nigeria":["en"],"Gambie":["en"],"Liberia":["en"],"Sierra Leone":["en"],"Kenya":["en","sw"],"Tanzanie":["sw","en"],"Ouganda":["en","sw"],"Rwanda":["en","fr","sw"],"Afrique du Sud":["en"],"Angola":["pt"],"Mozambique":["pt"],"Cap-Vert":["pt"],"Guinée":["fr"],"Maroc":["ar"],"Algérie":["ar"],"Tunisie":["ar"],"Égypte":["ar"],"Comores":["ar","fr"],"Madagascar":["fr"],"Maurice":["en","fr"],"Seychelles":["en","fr"],"Éthiopie":["en"],"Somalie":["ar"],"Soudan":["ar","en"],"Zambie":["en"],"Zimbabwe":["en"],"Namibie":["en"],"Botswana":["en"],"Lesotho":["en"],"Eswatini":["en"]
 };
 const currencyNames={XOF:"FCFA",XAF:"FCFA",GHS:"GHS",NGN:"NGN",GMD:"GMD",LRD:"LRD",SLE:"SLE",KES:"KES",TZS:"TZS",UGX:"UGX",RWF:"RWF",ZAR:"ZAR",AOA:"AOA",MZN:"MZN",CVE:"CVE",GNF:"GNF",MAD:"MAD",DZD:"DZD",TND:"TND",EGP:"EGP",KMF:"KMF",MGA:"MGA",MUR:"MUR",SCR:"SCR",ETB:"ETB",SOS:"SOS",SDG:"SDG",ZMW:"ZMW",USD:"USD",NAD:"NAD",BWP:"BWP",LSL:"LSL",SZL:"SZL"};
 const languageNames={fr:"Français",en:"English",es:"Español",pt:"Português",ar:"العربية",sw:"Kiswahili"};
@@ -232,11 +258,12 @@ try{
 }catch(e){}
 function t(key){return (dictionaries[state.language]||dictionaries.fr)[key]||dictionaries.fr[key]||key}
 function money(value){const currency=countries[state.country]?.[0]||"XOF";return Number(value||0).toLocaleString("fr-FR",{maximumFractionDigits:2})+" "+(currencyNames[currency]||currency)}
+function moneyForCountry(value,country){const currency=countries[country]?.[0]||"XOF";return Number(value||0).toLocaleString("fr-FR",{maximumFractionDigits:2})+" "+(currencyNames[currency]||currency)}
 function save(){try{localStorage.setItem("ecoV4",JSON.stringify(state));localStorage.setItem("ecoLang",state.language)}catch(e){}}
 function setText(id,value){if($(id))$(id).textContent=value}
 function updateLanguage(){
  const d=dictionaries[state.language]||dictionaries.fr;
- const ids={navHome:"home",navDevices:"devices",navMonitor:"monitor",navHistory:"history",navGuide:"guide",homeTitle:"homeTitle",devicesTitle:"devicesTitle",monitorTitle:"monitorTitle",historyTitle:"historyTitle",guideTitle:"guideTitle",countryLabel:"country",languageLabel:"language",statCountLabel:"count",statPowerLabel:"power",statDailyLabel:"daily",statCostLabel:"cost",statMonthlyLabel:"monthly",statMonthCostLabel:"monthCost",settingsTitle:"settings",tariffLabel:"tariff",limitLabel:"limit",saveSettings:"saveSettings",shareTitle:"share",shareText:"shareText",shareButton:"shareButton",copyButton:"copy",devicesTitle:"devices",addTitle:"add",presetLabel:"preset",deviceNameLabel:"deviceName",powerLabel:"powerLabel",unitLabel:"unit",scheduleTitle:"schedule",startLabel:"start",endLabel:"end",addDevice:"addButton",lcdTitle:"lcd",lcdDescription:"lcdDescription",connectLCD:"connect",sendLCD:"send",clearHistory:"allDelete"};
+ const ids={navHome:"home",navDevices:"devices",navMonitor:"monitor",navHistory:"history",navGuide:"guide",homeTitle:"homeTitle",devicesTitle:"devicesTitle",monitorTitle:"monitorTitle",historyTitle:"historyTitle",guideTitle:"guideTitle",headerTagline:"headerTagline",countryLabel:"country",languageLabel:"language",statCountLabel:"count",statPowerLabel:"power",statDailyLabel:"daily",statCostLabel:"cost",statMonthlyLabel:"monthly",statMonthCostLabel:"monthCost",settingsTitle:"settings",tariffLabel:"tariff",limitLabel:"limit",saveSettings:"saveSettings",shareTitle:"share",shareText:"shareText",shareButton:"shareButton",copyButton:"copy",devicesTitle:"devices",addTitle:"add",presetLabel:"preset",deviceNameLabel:"deviceName",powerLabel:"powerLabel",unitLabel:"unit",scheduleTitle:"schedule",startLabel:"start",endLabel:"end",addDevice:"addButton",lcdTitle:"lcd",lcdDescription:"lcdDescription",connectLCD:"connect",sendLCD:"send",clearHistory:"allDelete"};
  Object.entries(ids).forEach(([id,key])=>setText(id,d[key]||key));
  $("language").value=state.language;
  document.documentElement.lang=state.language;
@@ -251,12 +278,10 @@ function updateCountryOptions(){
  $("country").value=countries[state.country]?state.country:"Togo";
 }
 function updateLanguageOptions(){
- const defaultLang=countries[state.country][1];
- const choices=[defaultLang,...Object.keys(dictionaries).filter(k=>k!==defaultLang)];
+ const choices=[...new Set((officialLanguages[state.country]||[countries[state.country][1]]).filter(code=>dictionaries[code]))];
+ const defaultLang=choices.includes(countries[state.country][1])?countries[state.country][1]:(choices[0]||"fr");
  $("language").innerHTML="";
- [...new Set(choices)].forEach(code=>{
-  const o=document.createElement("option");o.value=code;o.textContent=languageNames[code];$("language").appendChild(o);
- });
+ choices.forEach(code=>{const o=document.createElement("option");o.value=code;o.textContent=languageNames[code];$("language").appendChild(o)});
  if(!choices.includes(state.language))state.language=defaultLang;
  $("language").value=state.language;
 }
@@ -273,7 +298,7 @@ function go(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
 }
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{go(b.dataset.page);if(b.dataset.page==="monitor")checkLimitAlerts()}));
 $("preset").addEventListener("change",()=>{
  const item=presets.find(p=>p[0]===$("preset").value);
  if(item){$("power").value=item[1];$("deviceName").value=item[0]}
@@ -317,39 +342,46 @@ function renderDevices(){
   const detail=document.createElement("p");detail.className="muted";
   detail.textContent=deviceWatts(d)+" W • "+deviceHours(d)+" "+t("hours")+" • "+(d.start||"08:00")+"–"+(d.end||"10:00");
   const btn=document.createElement("button");btn.className="btn danger";btn.textContent=t("remove");
-  btn.addEventListener("click",()=>{if(confirm(t("confirmDelete"))){state.devices.splice(i,1);save();render()}});
+  btn.addEventListener("click",()=>{if(confirm(t("confirmDelete"))){state.devices.splice(i,1);save();render();checkLimitAlerts()}});
   div.append(title,detail,btn);box.appendChild(div);
  });
 }
-let alarmAlreadyShown=false;
-function playLimitAlarm(){
+let alarmInterval=null,alarmAudio=null,alarmMuted=false,notificationShown=false;
+function beepAlarm(){
  try{
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass)return;
-  const ctx=new AudioContextClass();
-  [0,220,440].forEach((delay)=>{
-   const oscillator=ctx.createOscillator(),gain=ctx.createGain();
-   oscillator.type="sine";oscillator.frequency.value=880;
-   gain.gain.setValueAtTime(0.0001,ctx.currentTime+delay/1000);
-   gain.gain.exponentialRampToValueAtTime(0.18,ctx.currentTime+delay/1000+0.02);
-   gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+delay/1000+0.18);
-   oscillator.connect(gain);gain.connect(ctx.destination);
-   oscillator.start(ctx.currentTime+delay/1000);oscillator.stop(ctx.currentTime+delay/1000+0.2);
-  });
-  setTimeout(()=>ctx.close().catch(()=>{}),900);
+  const AudioClass=window.AudioContext||window.webkitAudioContext;if(!AudioClass)return;
+  if(!alarmAudio)alarmAudio=new AudioClass();
+  if(alarmAudio.state==="suspended")alarmAudio.resume();
+  const osc=alarmAudio.createOscillator(),gain=alarmAudio.createGain();
+  osc.type="sine";osc.frequency.value=880;gain.gain.setValueAtTime(.0001,alarmAudio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.16,alarmAudio.currentTime+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,alarmAudio.currentTime+.32);
+  osc.connect(gain);gain.connect(alarmAudio.destination);osc.start();osc.stop(alarmAudio.currentTime+.34);
  }catch(e){}
+}
+function stopAlarm(manual=true){
+ if(alarmInterval){clearInterval(alarmInterval);alarmInterval=null}
+ if(manual)alarmMuted=true;
+ const b=$("stopAlarmButton");if(b)b.hidden=true;
+}
+function startAlarm(){
+ if(alarmMuted||alarmInterval)return;
+ beepAlarm();alarmInterval=setInterval(beepAlarm,1200);
+ const b=$("stopAlarmButton");if(b)b.hidden=false;
 }
 async function checkLimitAlerts(){
  const exceeded=totals().daily>Number(state.limit||0);
- if(!exceeded){alarmAlreadyShown=false;return}
- if(!alarmAlreadyShown){
-  alarmAlreadyShown=true;playLimitAlarm();
-  if("Notification" in window){
-   try{
-    if(Notification.permission==="default")await Notification.requestPermission();
-    if(Notification.permission==="granted")new Notification("ÉcoÉnergie : limite dépassée",{body:"Ta consommation quotidienne dépasse la limite définie."});
-   }catch(e){}
-  }
+ if(!exceeded){stopAlarm(false);alarmMuted=false;notificationShown=false;return}
+ startAlarm();
+ if(!notificationShown&&"Notification" in window){
+  notificationShown=true;
+  try{
+   if(Notification.permission==="default")await Notification.requestPermission();
+   if(Notification.permission==="granted"){
+    const n=new Notification("ÉcoÉnergie : limite dépassée",{body:"Ta consommation quotidienne dépasse la limite définie."});
+    n.onclick=()=>{window.focus();go("monitor");n.close()};
+   }
+  }catch(e){}
  }
 }
 function renderMonitor(){
@@ -361,12 +393,9 @@ function renderMonitor(){
  if(over>0){
   const heading=document.createElement("h3");heading.textContent=t("advice");box.appendChild(heading);
   const contributors=state.devices.map(d=>({d,kwh:deviceWatts(d)*deviceHours(d)/1000})).filter(x=>x.kwh>0).sort((a,b)=>b.kwh-a.kwh);
-  contributors.forEach(({d,kwh})=>{
-   const line=document.createElement("p");
-   const reduction=Math.min(kwh,over);
-   line.textContent=d.name+" : "+reduction.toFixed(2)+" kWh";
-   box.appendChild(line);
-  });
+  contributors.forEach(({d,kwh})=>{const line=document.createElement("p");line.textContent=d.name+" : "+Math.min(kwh,over).toFixed(2)+" kWh";box.appendChild(line)});
+  const stop=document.createElement("button");stop.id="stopAlarmButton";stop.className="btn danger";stop.textContent=t("stopAlarm");stop.hidden=!alarmInterval;stop.addEventListener("click",()=>stopAlarm(true));box.appendChild(stop);
+  const status=document.createElement("p");status.className="muted";status.textContent=t("alarmActive");box.appendChild(status);
  }
 }
 function renderHistory(){
@@ -378,17 +407,38 @@ function renderHistory(){
   const date=document.createElement("strong");date.textContent=entry.date||"";
   const detail=document.createElement("p");detail.textContent=Number(entry.daily||0).toFixed(2)+" kWh • "+money(entry.cost||0);
   const actions=document.createElement("div");actions.className="actions";
-  const btn=document.createElement("button");btn.className="btn secondary";btn.textContent=t("open");
-  btn.addEventListener("click",()=>alert((entry.count||0)+" appareils\n"+Number(entry.daily||0).toFixed(2)+" kWh\n"+money(entry.cost||0)));
+  const btn=document.createElement("button");btn.className="btn secondary";btn.textContent=t("open");btn.addEventListener("click",()=>openHistoryEntry(entry));
   const remove=document.createElement("button");remove.className="btn danger";remove.textContent=t("remove");
   remove.addEventListener("click",()=>{if(confirm(t("confirmDelete"))){state.history.splice(index,1);save();renderHistory()}});
   actions.append(btn,remove);div.append(date,detail,actions);box.appendChild(div);
  });
 }
-function renderGuide(){setText("guideContent",t("guideText"))}
+function openHistoryEntry(entry){
+ const snap=entry.snapshot||{};const devices=Array.isArray(snap.devices)?snap.devices:[];
+ const details=$("historyDialogBody");details.innerHTML="";
+ const addLine=(label,value)=>{const p=document.createElement("p");const b=document.createElement("strong");b.textContent=label+" : ";p.append(b,document.createTextNode(value));details.appendChild(p)};
+ addLine(t("historyPower"),(snap.power??0).toLocaleString("fr-FR")+" W");
+ addLine(t("historyDaily"),Number(entry.daily||0).toFixed(2)+" kWh");
+ addLine(t("historyCost"),moneyForCountry(entry.cost||0,snap.country||state.country));
+ addLine(t("historyMonthly"),Number(entry.monthly??Number(entry.daily||0)*30).toFixed(2)+" kWh");
+ addLine(t("historyMonthCost"),moneyForCountry(entry.monthCost??Number(entry.cost||0)*30,snap.country||state.country));
+ const h=document.createElement("h3");h.textContent=t("historyDevices");details.appendChild(h);
+ if(!devices.length){const p=document.createElement("p");p.textContent=(entry.count||0)+" appareil(s) — détails non disponibles pour cette ancienne analyse.";details.appendChild(p)}
+ devices.forEach(d=>{const p=document.createElement("p");p.className="item";p.textContent=d.name+" — "+deviceWatts(d)+" W — "+deviceHours(d).toFixed(2)+" h/jour ("+(d.start||"08:00")+"–"+(d.end||"10:00")+")";details.appendChild(p)});
+ $("historyDialog").showModal();
+}
+function renderGuide(){
+ const box=$("guideContent");box.innerHTML="";
+ const fr=document.createElement("div"),en=document.createElement("div");
+ const fh=document.createElement("h3");fh.textContent="Guide d’utilisation — Français";
+ const eh=document.createElement("h3");eh.textContent="User guide — English";
+ const fp=document.createElement("p");fp.textContent=dictionaries.fr.guideText;
+ const ep=document.createElement("p");ep.textContent=dictionaries.en.guideText;
+ fr.append(fh,fp);en.append(eh,ep);box.append(fr,en);
+}
 function saveHistory(){
  const x=totals();
- state.history.push({date:new Date().toLocaleString(),count:state.devices.length,daily:x.daily,cost:x.cost});
+ state.history.push({date:new Date().toLocaleString(),count:state.devices.length,daily:x.daily,cost:x.cost,monthly:x.monthly,monthCost:x.monthCost,snapshot:{devices:JSON.parse(JSON.stringify(state.devices)),power:x.power,tariff:state.tariff,limit:state.limit,country:state.country,language:state.language}});
  if(state.history.length>100)state.history.shift();
 }
 function addDevice(){
@@ -396,14 +446,17 @@ function addDevice(){
  const start=$("start").value,end=$("end").value;
  if(!name||!Number.isFinite(power)||power<=0||!start||!end||start===end){alert(t("invalid"));return}
  const device={name,power,unit:$("unit").value,start,end};
- state.devices.push(device);saveHistory();save();render();go("home");checkLimitAlerts();alert(t("added"));
+ state.devices.push(device);
+ saveHistory();save();render();go("home");checkLimitAlerts();alert(t("added"));
 }
 function renderQR(){
  const area=$("qrArea");area.innerHTML="";
- const url=location.href;
- const img=document.createElement("img");img.alt="QR code ÉcoÉnergie";img.width=150;img.height=150;
- img.src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(url);
- area.appendChild(img);
+ const url="https://ecoenergieteam.github.io/EcoEnergie/";
+ const img=document.createElement("img");img.alt="QR code ÉcoÉnergie";img.width=180;img.height=180;img.loading="lazy";
+ img.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(url);
+ img.style.display="block";img.style.margin="14px auto 8px";img.style.borderRadius="8px";
+ const link=document.createElement("a");link.href=url;link.textContent=url;link.target="_blank";link.rel="noopener";link.style.display="block";link.style.overflowWrap="anywhere";link.style.textAlign="center";link.style.margin="8px auto 12px";link.style.color="var(--green)";
+ area.append(img,link);
 }
 
 $("country").addEventListener("change",()=>{
@@ -422,19 +475,20 @@ $("saveSettings").addEventListener("click",()=>{
  state.tariff=tariff;state.limit=limit;save();render();checkLimitAlerts();alert(t("saved"));
 });
 $("addDevice").addEventListener("click",addDevice);
+$("closeHistoryDialog").addEventListener("click",()=>$("historyDialog").close());
 $("clearHistory").addEventListener("click",()=>{
  if(confirm(t("confirmClear"))){state.history=[];save();renderHistory()}
 });
 $("copyButton").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(location.href);alert("Lien copié !")}
- catch(e){prompt("Copie ce lien :",location.href)}
+ try{await navigator.clipboard.writeText("https://ecoenergieteam.github.io/EcoEnergie/");alert("Lien copié !")}
+ catch(e){prompt("Copie ce lien :","https://ecoenergieteam.github.io/EcoEnergie/")}
 });
 $("shareButton").addEventListener("click",async()=>{
  if(navigator.share){
-  try{await navigator.share({title:"ÉcoÉnergie",text:"Découvre ÉcoÉnergie !",url:location.href})}catch(e){}
+  try{await navigator.share({title:"ÉcoÉnergie",text:"Découvre ÉcoÉnergie !",url:"https://ecoenergieteam.github.io/EcoEnergie/"})}catch(e){}
  }else{
-  try{await navigator.clipboard.writeText(location.href);alert("Lien copié !")}
-  catch(e){prompt("Copie ce lien :",location.href)}
+  try{await navigator.clipboard.writeText("https://ecoenergieteam.github.io/EcoEnergie/");alert("Lien copié !")}
+  catch(e){prompt("Copie ce lien :","https://ecoenergieteam.github.io/EcoEnergie/")}
  }
 });
 let lcdPort=null,lcdWriter=null;
@@ -463,14 +517,10 @@ function startApp(){
  updateLanguageOptions();
  $("country").value=state.country;
  $("language").value=state.language;
- fillPresets();
- updateLanguage();
- go("home");
- renderQR();
- save();
- if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
- }
+ fillPresets();updateLanguage();go("home");renderQR();save();
+ const langButton=$("headerLanguageButton");
+ langButton.addEventListener("click",()=>{go("home");$("language").focus();$("language").scrollIntoView({behavior:"smooth",block:"center"})});
+ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
 }
 startApp();
 </script>
