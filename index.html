@@ -23,9 +23,7 @@ header .tagline{margin:14px auto 22px;font-size:clamp(17px,2.5vw,31px);font-weig
 header .slogan{margin:0 auto 18px;font-size:clamp(14px,2.5vw,27px);letter-spacing:clamp(2px,1vw,8px);font-weight:500}
 .header-leaves{position:absolute;right:3%;top:25%;font-size:clamp(42px,6vw,75px);transform:rotate(15deg);opacity:.9}
 .header-plant{position:absolute;left:2%;bottom:16px;font-size:clamp(48px,7vw,85px);filter:drop-shadow(0 5px 4px #003b2644)}
-.lang-pill{display:inline-flex;align-items:center;gap:12px;margin-top:8px;padding:12px 22px;border:2px solid #a6e95d;border-radius:50px;background:#006b43cc;color:#fff;font-weight:700;font-size:clamp(15px,2vw,23px);box-shadow:inset 0 2px 5px #ffffff33,0 4px 10px #003b2644;cursor:pointer}
-.lang-pill:hover{background:#16834e}
-@media(max-width:600px){header{min-height:310px;padding:14px 12px 22px;border-radius:0 0 24px 24px}.statusline{margin-bottom:26px}.brandline{gap:8px}.header-plant{left:1%;bottom:8px}.lang-pill{margin-left:35%;padding:9px 15px}.header-leaves{top:28%;right:1%}}
+@media(max-width:600px){header{min-height:310px;padding:14px 12px 22px;border-radius:0 0 24px 24px}.statusline{margin-bottom:26px}.brandline{gap:8px}.header-plant{left:1%;bottom:8px}.header-leaves{top:28%;right:1%}}
 main{max-width:950px;margin:auto;padding:15px}
 nav{display:flex;gap:7px;overflow-x:auto;padding:10px 0}
 nav button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
@@ -67,7 +65,6 @@ dialog::backdrop{background:#0008}
   <p class="slogan">ÉCONOMISER • PROTÉGER • PRÉSERVER</p>
   <div class="header-leaves" aria-hidden="true">🌿</div>
   <div class="header-plant" aria-hidden="true">🪴</div>
-  <button class="lang-pill" id="headerLanguageButton" type="button">◎ English ›</button>
 </header>
 <main>
   <div class="card">
@@ -116,7 +113,7 @@ dialog::backdrop{background:#0008}
   <div class="card">
     <h3 id="settingsTitle">Paramètres de consommation</h3>
     <div class="row">
-      <div><label id="tariffLabel" for="tariff">Tarif par kWh</label><input id="tariff" type="number" min="0" step="any"></div>
+      <div><label id="tariffLabel" for="tariff">Tarif par kWh</label><input id="tariff" type="number" min="0" step="any" inputmode="decimal" placeholder="Ex. 125"></div>
       <div><label id="limitLabel" for="limit">Limite quotidienne (kWh)</label><input id="limit" type="number" min="0" step="any"></div>
     </div>
     <button class="btn" id="saveSettings">Enregistrer les paramètres</button>
@@ -250,12 +247,14 @@ const languageNames={fr:"Français",en:"English",es:"Español",pt:"Português",a
 const presets=[
 ["Ventilateur",300],["Télévision",120],["Lampe",60],["Fer à repasser",1000],["Climatiseur",1500],["Ordinateur",200],["Réfrigérateur",150],["Autre",75]
 ];
-const defaultRates={XOF:125,XAF:80};
 let state={country:"Togo",language:"fr",tariff:125,limit:5,devices:[],history:[]};
 try{
  const old=JSON.parse(localStorage.getItem("ecoV4")||"null");
  if(old&&typeof old==="object")state={...state,...old};
 }catch(e){}
+state.tariff=Number.isFinite(Number(state.tariff))&&Number(state.tariff)>=0?Number(state.tariff):125;
+state.limit=Number.isFinite(Number(state.limit))&&Number(state.limit)>0?Number(state.limit):5;
+if(!Array.isArray(state.devices))state.devices=[];if(!Array.isArray(state.history))state.history=[];
 function t(key){return (dictionaries[state.language]||dictionaries.fr)[key]||dictionaries.fr[key]||key}
 function money(value){const currency=countries[state.country]?.[0]||"XOF";return Number(value||0).toLocaleString("fr-FR",{maximumFractionDigits:2})+" "+(currencyNames[currency]||currency)}
 function moneyForCountry(value,country){const currency=countries[country]?.[0]||"XOF";return Number(value||0).toLocaleString("fr-FR",{maximumFractionDigits:2})+" "+(currencyNames[currency]||currency)}
@@ -316,10 +315,12 @@ function deviceWatts(d){
  if(d.unit==="MW")p*=1000000;
  return p;
 }
+function getTariff(){const n=Number(state.tariff);return Number.isFinite(n)&&n>=0?n:0}
 function totals(){
  const power=state.devices.reduce((s,d)=>s+deviceWatts(d),0);
- const daily=state.devices.reduce((s,d)=>s+deviceWatts(d)*deviceHours(d)/1000,0);
- return {power,daily,monthly:daily*30,cost:daily*Number(state.tariff||0),monthCost:daily*30*Number(state.tariff||0)};
+ const daily=state.devices.reduce((s,d)=>s+(deviceWatts(d)*deviceHours(d)/1000),0);
+ const tariff=getTariff();
+ return {power,daily,monthly:daily*30,tariff,cost:daily*tariff,monthCost:daily*30*tariff};
 }
 function render(){
  const x=totals();
@@ -329,7 +330,7 @@ function render(){
  setText("statCost",money(x.cost));
  setText("statMonthly",x.monthly.toFixed(2)+" kWh");
  setText("statMonthCost",money(x.monthCost));
- $("tariff").value=state.tariff;
+ $("tariff").value=String(getTariff());
  $("limit").value=state.limit;
  renderDevices();renderMonitor();renderHistory();renderGuide();
 }
@@ -386,18 +387,29 @@ async function checkLimitAlerts(){
 }
 function renderMonitor(){
  const box=$("monitorResult");box.innerHTML="";
- const x=totals(),over=x.daily-Number(state.limit||0);
+ const x=totals(),limit=Number(state.limit)||0,over=x.daily-limit;
  const p=document.createElement("p");
- p.textContent=t(over>0?"limitOver":"limitOk")+" ("+x.daily.toFixed(2)+" / "+Number(state.limit||0)+" kWh)";
+ p.textContent=t(over>0?"limitOver":"limitOk")+" ("+x.daily.toFixed(2)+" / "+limit.toFixed(2)+" kWh)";
  p.className="notice "+(over>0?"bad":"good");box.appendChild(p);
- if(over>0){
-  const heading=document.createElement("h3");heading.textContent=t("advice");box.appendChild(heading);
-  const contributors=state.devices.map(d=>({d,kwh:deviceWatts(d)*deviceHours(d)/1000})).filter(x=>x.kwh>0).sort((a,b)=>b.kwh-a.kwh);
-  contributors.forEach(({d,kwh})=>{const line=document.createElement("p");line.textContent=d.name+" : "+Math.min(kwh,over).toFixed(2)+" kWh";box.appendChild(line)});
+ if(!state.devices.length){const empty=document.createElement("p");empty.textContent=t("emptyDevices");box.appendChild(empty);return}
+ const heading=document.createElement("h3");heading.textContent=t("advice");box.appendChild(heading);
+ const ranked=state.devices.map(d=>({d,kwh:deviceWatts(d)*deviceHours(d)/1000,hours:deviceHours(d)})).sort((a,b)=>b.kwh-a.kwh);
+ const total=Math.max(x.daily,0);
+ const top=ranked[0];
+ if(top){
+  const share=total>0?Math.round(top.kwh/total*100):0;
+  const p1=document.createElement("p");p1.textContent=top.d.name+" : "+top.kwh.toFixed(2)+" kWh/jour ("+share+" % de la consommation).";box.appendChild(p1);
+  if(top.hours>=8){const p2=document.createElement("p");p2.textContent="Conseil : réduis d’abord l’utilisation de « "+top.d.name+" » de 1 heure par jour. Économie estimée : "+(deviceWatts(top.d)/1000).toFixed(2)+" kWh/jour, soit "+money(deviceWatts(top.d)/1000*x.tariff)+" par jour.";box.appendChild(p2)}
+  else {const p2=document.createElement("p");p2.textContent="Conseil : vérifie si « "+top.d.name+" » doit réellement fonctionner chaque jour pendant "+top.hours.toFixed(1)+" heure(s), et éteins-le lorsqu’il n’est pas utilisé.";box.appendChild(p2)}
+ }
+ const high=ranked.filter(v=>v.kwh>=0.5);
+ if(high.length>1){const p3=document.createElement("p");p3.textContent="Plusieurs appareils dépassent 0,5 kWh par jour : compare leurs horaires et évite de les faire fonctionner en même temps lorsque ce n’est pas nécessaire.";box.appendChild(p3)}
+ if(over>0){const p4=document.createElement("p");p4.className="notice bad";p4.textContent="Pour revenir sous la limite, il faut réduire au moins "+over.toFixed(2)+" kWh par jour. Commence par l’appareil qui consomme le plus : « "+top.d.name+" ».";box.appendChild(p4);
   const stop=document.createElement("button");stop.id="stopAlarmButton";stop.className="btn danger";stop.textContent=t("stopAlarm");stop.hidden=!alarmInterval;stop.addEventListener("click",()=>stopAlarm(true));box.appendChild(stop);
   const status=document.createElement("p");status.className="muted";status.textContent=t("alarmActive");box.appendChild(status);
  }
 }
+
 function renderHistory(){
  const box=$("historyList");box.innerHTML="";
  if(!state.history.length){box.textContent=t("emptyHistory");return}
@@ -429,13 +441,11 @@ function openHistoryEntry(entry){
 }
 function renderGuide(){
  const box=$("guideContent");box.innerHTML="";
- const fr=document.createElement("div"),en=document.createElement("div");
- const fh=document.createElement("h3");fh.textContent="Guide d’utilisation — Français";
- const eh=document.createElement("h3");eh.textContent="User guide — English";
- const fp=document.createElement("p");fp.textContent=dictionaries.fr.guideText;
- const ep=document.createElement("p");ep.textContent=dictionaries.en.guideText;
- fr.append(fh,fp);en.append(eh,ep);box.append(fr,en);
+ const d=dictionaries[state.language]||dictionaries.fr;
+ const p=document.createElement("p");p.textContent=d.guideText||dictionaries.fr.guideText;
+ box.appendChild(p);
 }
+
 function saveHistory(){
  const x=totals();
  state.history.push({date:new Date().toLocaleString(),count:state.devices.length,daily:x.daily,cost:x.cost,monthly:x.monthly,monthCost:x.monthCost,snapshot:{devices:JSON.parse(JSON.stringify(state.devices)),power:x.power,tariff:state.tariff,limit:state.limit,country:state.country,language:state.language}});
@@ -461,17 +471,17 @@ function renderQR(){
 
 $("country").addEventListener("change",()=>{
  state.country=$("country").value;
- const currency=countries[state.country][0];
- state.tariff=defaultRates[currency]||0;
  updateLanguageOptions();
- save();updateLanguage();
+ save();updateLanguage();render();
 });
 $("language").addEventListener("change",()=>{
  state.language=$("language").value;save();updateLanguage();
 });
 $("saveSettings").addEventListener("click",()=>{
- const tariff=Number($("tariff").value),limit=Number($("limit").value);
- if(!Number.isFinite(tariff)||tariff<0||!Number.isFinite(limit)||limit<=0){alert(t("invalid"));return}
+ const tariffRaw=$("tariff").value.trim().replace(/\s/g,"").replace(",",".");
+ const limitRaw=$("limit").value.trim().replace(/\s/g,"").replace(",",".");
+ const tariff=Number(tariffRaw),limit=Number(limitRaw);
+ if(tariffRaw===""||!Number.isFinite(tariff)||tariff<0||limitRaw===""||!Number.isFinite(limit)||limit<=0){alert(t("invalid"));return}
  state.tariff=tariff;state.limit=limit;save();render();checkLimitAlerts();alert(t("saved"));
 });
 $("addDevice").addEventListener("click",addDevice);
@@ -518,8 +528,6 @@ function startApp(){
  $("country").value=state.country;
  $("language").value=state.language;
  fillPresets();updateLanguage();go("home");renderQR();save();
- const langButton=$("headerLanguageButton");
- langButton.addEventListener("click",()=>{go("home");$("language").focus();$("language").scrollIntoView({behavior:"smooth",block:"center"})});
  if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
 }
 startApp();
